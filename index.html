@@ -3,7 +3,8 @@
 <title>비트코인 해시 대회</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#39281e;font:16px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dfd4c4;padding-bottom:16px;font-weight:bold}i{display:inline-block;background:#ff9817;color:white;text-align:center;width:36px;border-radius:50%;font:bold 26px/36px Arial;transform:rotate(12deg);margin-right:8px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.065em;line-height:1.2;margin:34px 0 10px}em{color:#c55400;font-style:normal}p{margin:8px 0 20px;color:#705d50}h2{margin:0 0 18px;font-size:22px;letter-spacing:-.05em}section{background:white;border:1px solid #e6dac8;border-radius:22px;padding:25px;min-width:0;box-shadow:0 4px #eee3d3}article{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}button,input{font:inherit;font-weight:bold;border-radius:12px;padding:12px 15px;border:1px solid #d9ccbc;background:white;color:inherit;min-width:0}input{width:100%;margin:6px 0 14px}button{cursor:pointer;background:#fff6e6}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#ff9e23;border-color:#ff9e23;color:#36200d}.wide{width:100%}label{font-weight:bold;display:block}small,summary{color:#725f51;font-size:14px}summary{cursor:pointer;margin:14px 0}#notice{font-size:15px;color:#10634c;font-weight:bold;min-height:26px;margin:14px 0}#code{letter-spacing:.12em;font:bold 36px monospace;display:block;margin:10px 0}#screen{background:#34251e;border-radius:16px;color:#fffcf4;padding:20px;margin:15px 0}code{display:block;word-break:break-all;font:18px/1.5 monospace;color:#e2d3c3}strong{color:#ffb33c}#score{font-size:32px}progress{width:100%;accent-color:#198065}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 3px;border-bottom:1px solid #eee5d7;overflow-wrap:anywhere}th{font-size:13px;color:#776451}td:first-child{font-weight:bold}tr.me{background:#def5eb}tbody tr:first-child td:first-child{color:#c15100}#empty{text-align:center;padding:30px 0}#empty b{display:block;font: bold 44px monospace;color:#e7c599;letter-spacing:5px}#total{float:right;font-size:16px;color:#a14a00}#rules{margin:22px 0;font-size:14px}#manual input{flex:1;width:100px;margin:0}#manual button{padding:10px} [hidden]{display:none!important}@media(max-width:740px){article{grid-template-columns:1fr}main{padding:15px}section{padding:18px}header button{font-size:13px;padding:9px}h1{margin-top:24px}code{font-size:16px}}
-</style>
+dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,92vw);color:inherit}dialog::backdrop{background:#30201088}#warn{color:#ad3213;margin:0 0 12px}</style>
+<dialog id="lock" aria-labelledby="lockTitle"><form id="login"><h2 id="lockTitle">선생님 확인</h2><label>교사 비밀번호<input type="password" id="pass" required autofocus autocomplete="off"></label><div id="warn" role="alert"></div><div class="row"><button type="button" id="cancel">취소</button><button class="primary" id="confirmPass" style="flex:1">확인 후 방 만들기</button></div></form></dialog>
 <main>
 <header><div><i>₿</i>비트코인 해시 대회</div><button id="host">선생님 · 방 만들기</button><button hidden id="home">처음으로</button></header>
 <h1>맨 앞에 <em>0</em>을 몇 개까지 붙일까?</h1>
@@ -39,7 +40,7 @@
 <p id="rules">수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
 <script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
-<script>
+<script type="module">
 'use strict'
 const $=id=>document.getElementById(id), say=s=>$('notice').textContent=s
 const valid=n=>typeof n==='string'&&/^[가-힣a-zA-Z0-9 _-]{1,12}$/.test(n)&&n===n.trim()&&!!n
@@ -80,7 +81,7 @@ function switchTo(id){
 $('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
-const addr=()=> 'btc-kdynt17-v1-'+room
+const addr=()=> 'btc-kdynt17-v2-'+room
 function send(c,data){if(c?.open)c.send(data)}
 function broadcast(){
  const rows=sorted()
@@ -89,14 +90,36 @@ function broadcast(){
  dirty=false
 }
 setInterval(()=>{if(dirty)broadcast()},350)
+const [salt,iv,box,pub]=["sEc34xh14bAyF/WDKNpJAYOGxmEbwegR","2lPPIHf7Dj0162GE","u1/RiIXloELNPzr/ggCJCS1xEKTNOCee8ekD+IaD5Cc0DRbSC5XVoh9Env5jAat8SaTdAx2iUAOjB35jZwvwVWo+G5JGqhVFgkr/FKJkivYTC9JVRg5RMj2PFrM97J4fyDznEGVMf6Nh+oIa7riovmxbzZCwLAkIBhT38wY2c4A6AwpPI5gcpsifWFFUmTbmWf80Cm+RvTv+PQ==","MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVVUrY8fcFPQr1ZGxAdxOodPMusEqlaxrWvvKlBKAPspmjLr6DN7OUd0ya3DXR/LhjBIXWBN4XOLUMBZN7oEgLQ=="]
+const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
+const ec={name:'ECDSA',namedCurve:'P-256'},alg={name:'ECDSA',hash:'SHA-256'}
+const subtle=crypto.subtle
+let teacherKey=null
+async function unlock(pass){
+ const base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+ const key=await subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:1000000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
+ const raw=await subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(box))
+ return subtle.importKey('pkcs8',raw,ec,false,['sign'])
+}
+const proofData=(room,id,nonce)=>enc.encode(JSON.stringify(['bitcoin-class-v2',room,id,nonce]))
+async function genuine(sig,data){
+ const key=await subtle.importKey('spki',bytes(pub),ec,false,['verify'])
+ return subtle.verify(alg,key,bytes(sig),data)
+}
 function hostRoom(){
+ if(!teacherKey||mode!=='host'||closed)return
  if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
  say('방을 여는 중…')
  const p=peer=new Peer(addr())
  p.on('open',()=>{online=true;$('retry').hidden=true;say('● 참가 가능 · 기록을 자동 검증하고 있어요.')})
  p.on('connection',c=>{
  let n='',last=0
- c.on('data',d=>{
+ c.on('data',async d=>{
+ if(typeof d?.challenge==='string'&&d.challenge.length===36){
+ const signature=await subtle.sign(alg,teacherKey,proofData(room,c.peer,d.challenge))
+ send(c,{proof:btoa(String.fromCharCode(...new Uint8Array(signature)))})
+ return
+ }
  if(!d||closed){send(c,{rows:sorted(),closed});return}
  if(!n){
  if(!valid(d.n)||typeof d.id!=='string'||d.id.length>64)return
@@ -112,6 +135,23 @@ function hostRoom(){
  p.on('disconnected',()=>{if(p===peer&&!closed)fail('방 연결이 끊겼어요.')})
 }
 $('host').onclick=()=>{
+ resetPeer();$('enter').disabled=false;say('')
+ $('warn').textContent='';$('lock').showModal()
+}
+$('cancel').onclick=()=>$('lock').close()
+$('lock').onclose=()=>{$('pass').value=''}
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ const button=$('confirmPass')
+ if(button.disabled)return
+ button.disabled=true;$('warn').textContent='확인 중…'
+ let key
+ try{key=await unlock($('pass').value)}
+ catch{$('warn').textContent='비밀번호가 맞지 않아요.';$('pass').select();return}
+ finally{button.disabled=false}
+ if(!$('lock').open)return
+ teacherKey=key;$('lock').close()
+
  mode='host';room=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
  switchTo('teacher');$('code').textContent=room;hostRoom()
 }
@@ -150,13 +190,21 @@ function connect(){
  const p=peer=new Peer()
  p.on('open',()=>{
  const c=conn=p.connect(addr(),{reliable:true})
- c.on('open',()=>{
+ const challenge=crypto.randomUUID()
+ let trusted=false
+ c.on('open',()=>send(c,{challenge}))
+ c.on('data',async d=>{
+ if(peer!==p||closed||!d)return
+ if(!trusted){
+ let ok=false
+ try{ok=await genuine(d.proof,proofData(room,p.id,challenge))}catch{}
+ if(peer!==p||closed)return
+ if(!ok){resetPeer();fail('선생님 인증에 실패했어요.');return}
+ trusted=true
  const s='btc-id-'+room
  const id=sessionStorage.getItem(s)||crypto.randomUUID()
- sessionStorage.setItem(s,id);send(c,{n:nameTag,id})
- })
- c.on('data',d=>{
- if(peer!==p||closed)return
+ sessionStorage.setItem(s,id);send(c,{n:nameTag,id});return
+ }
  if(d.error){clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
  if(d.ready){
  clearTimeout(timeout);online=true;$('retry').hidden=true;start()
