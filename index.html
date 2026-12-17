@@ -37,9 +37,9 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 <div id="empty"><b>000</b><p>첫 기록을 기다리고 있어요.</p></div>
 <p id="rank" role="status"></p>
 <small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 전체 해시값이 작을수록 앞서요.</small></section></article>
-<p id="rules">수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
+<p id="rules">연결 버전 5 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
-<script async src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script type="module">
 'use strict'
 const $=id=>document.getElementById(id), say=s=>$('notice').textContent=s
@@ -78,7 +78,7 @@ function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=3"}
+$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=5"}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
 const addr=()=> 'btc-kdynt17-v2-'+room
@@ -106,13 +106,52 @@ async function genuine(sig,data){
  const key=await subtle.importKey('spki',bytes(pub),ec,false,['verify'])
  return subtle.verify(alg,key,bytes(sig),data)
 }
+let localBus
+function localLink(bus,id,host){
+ const events={}
+ return {peer:id,open:true,on:(k,f)=>events[k]=f,emit:(k,d)=>events[k]?.(d),
+ send:data=>bus.postMessage({id,host,data})}
+}
+function listenLocal(accept){
+ if(!window.BroadcastChannel)return
+ const links=new Map(),bus=localBus=new BroadcastChannel(addr())
+ bus.onmessage=({data:{id,host,data}})=>{
+ if(host||typeof id!=='string')return
+ if(!links.has(id)){
+ if(!data?.probe)return
+ const link=localLink(bus,id,true);links.set(id,link);accept(link)
+ }
+ const link=links.get(id)
+ if(data?.probe)link.send({present:true})
+ else if(data?.bye){links.delete(id);link.emit('close')}
+ else link.emit('data',data)
+ }
+}
+function findLocal(){
+ if(!window.BroadcastChannel)return connect()
+ const id=crypto.randomUUID(),bus=localBus=new BroadcastChannel(addr())
+ const link=localLink(bus,id,false)
+ const timer=setTimeout(()=>{if(localBus===bus){bus.close();localBus=null;connect()}},450)
+ let found=false
+ bus.onmessage=({data:m})=>{
+ if(!m.host||m.id!==id||localBus!==bus)return
+ if(!found&&m.data.present){
+ found=true;clearTimeout(timer)
+ const local={id,on:(k,f)=>{if(k==='open')queueMicrotask(f)},connect:()=>link,destroy:()=>{link.send({bye:true});bus.close()}}
+ connect(local);queueMicrotask(()=>link.emit('open'))
+ }else if(found)link.emit('data',m.data)
+ }
+ link.send({probe:true})
+}
+const opts={debug:2,config:{iceServers:[],sdpSemantics:'unified-plan'}}
 function hostRoom(){
  if(!teacherKey||mode!=='host'||closed)return
  if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
  say('방을 여는 중…')
- const p=peer=new Peer(addr())
+ const p=peer=new Peer(addr(),{debug:2})
  p.on('open',()=>{online=true;$('retry').hidden=true;say('● 참가 가능 · 기록을 자동 검증하고 있어요.')})
- p.on('connection',c=>{
+ const accept=c=>{
+ c.on('iceStateChanged',s=>{if(s==='failed')say('학교 네트워크에서 기기 연결이 차단됐어요. 직접 등록을 이용하세요.')})
  let n='',last=0
  c.on('open',()=>send(c,{hello:true}))
  c.on('error',()=>clients.delete(c))
@@ -133,7 +172,9 @@ function hostRoom(){
  last=Date.now();verify(n,d.k)
  })
  c.on('close',()=>clients.delete(c))
- })
+ }
+ listenLocal(accept)
+ p.on('connection',accept)
  p.on('error',e=>{if(p===peer&&!closed&&e.type!=='peer-unavailable')fail('방 연결 오류 · '+e.type)})
  p.on('disconnected',()=>{if(p===peer&&!closed)fail('방 연결이 끊겼어요.')})
 }
@@ -159,7 +200,7 @@ $('login').onsubmit=async e=>{
  switchTo('teacher');$('code').textContent=room;hostRoom()
 }
 $('copy').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=3#'+room
+ const url=location.origin+location.pathname+'?v=5#'+room
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
 $('manual').onsubmit=async e=>{
@@ -186,15 +227,15 @@ function fail(msg){
  clearTimeout(timeout);online=false;$('retry').hidden=false;$('enter').disabled=false
  say(msg+(mode==='host'?' 다시 연결하거나 직접 등록하세요.':' 방 번호를 확인하세요. 연결이 어려우면 방 번호를 유지한 채 혼자 연습 후 최고 키를 선생님께 보여 주세요.'))
 }
-function connect(){
- if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
+function connect(local=null,second=false){
+ if(!local&&!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
  say('선생님 방에 연결 중…');$('enter').disabled=true
  let phase='연결 서버 접속'
- timeout=setTimeout(()=>{resetPeer();fail(phase+' 단계에서 응답이 없어요.')},22000)
- const p=peer=new Peer()
+ timeout=setTimeout(()=>{resetPeer();if(!local&&!second){connect(null,true);return}fail(phase+' 단계에서 응답이 없어요.')},second?14000:7500)
+ const p=peer=local||new Peer('student-'+crypto.randomUUID(),second?{debug:2}:opts)
  p.on('open',()=>{
  if(peer!==p||online)return
- phase='교사 기기 연결';say(phase+' 중…')
+ phase='교사 기기 연결';say(second?'다른 경로로 다시 연결 중…':phase+' 중…')
  const c=conn=p.connect(addr(),{reliable:true,serialization:'json'})
  const challenge=crypto.randomUUID()
  let trusted=false,hello,done=false
@@ -229,7 +270,7 @@ function connect(){
  if(d.error){done=true;clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
  if(d.ready){
  clearTimeout(timeout);online=true;$('retry').hidden=true;start()
- say('● 연결됨 · 최고 기록을 자동으로 제출해요.')
+ say('● 연결됨 · '+(local?'동일 브라우저':'기기 간 직접 연결')+' · 최고 기록 자동 제출')
  if(best)send(c,{k:best.k})
  }
  if(d.rows)render(d.rows)
@@ -241,16 +282,16 @@ function connect(){
 }
 function resetPeer(){
  clearTimeout(timeout);$('retry').hidden=true
- const old=peer;peer=null;old?.destroy();online=false
+ const old=peer;peer=null;old?.destroy();localBus?.close();localBus=null;online=false
 }
-$('retry').onclick=()=>{resetPeer();if(mode==='host')hostRoom();else if(!$('join').hidden)join(false);else connect()}
+$('retry').onclick=()=>{resetPeer();if(mode==='host')hostRoom();else if(!$('join').hidden)join(false);else findLocal()}
 function join(solo){
  resetPeer();room=$('room').value.trim();nameTag=$('nick').value.trim()
  if(!valid(nameTag))return say('이름을 한글, 영문, 숫자, 공백, - 또는 _로 입력하세요.')
  if((!solo||room)&&!/^\d{6}$/.test(room))return say('방 번호 6자리를 확인해 주세요.')
  mode=solo?'solo':'student'
  if(solo){room=room||'연습';start();$('board').textContent='내 연습 기록';say('연습 모드 · '+room+' · 반 순위에 자동 제출되지 않아요.')}
- else connect()
+ else findLocal()
 }
 $('join').onsubmit=e=>{e.preventDefault();join(false)}
 $('practice').onclick=()=>join(true)
