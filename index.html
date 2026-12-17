@@ -78,7 +78,7 @@ function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname}
+$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=3"}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
 const addr=()=> 'btc-kdynt17-v2-'+room
@@ -114,12 +114,15 @@ function hostRoom(){
  p.on('open',()=>{online=true;$('retry').hidden=true;say('● 참가 가능 · 기록을 자동 검증하고 있어요.')})
  p.on('connection',c=>{
  let n='',last=0
+ c.on('open',()=>send(c,{hello:true}))
+ c.on('error',()=>clients.delete(c))
  c.on('data',async d=>{
  if(typeof d?.challenge==='string'&&d.challenge.length===36){
  const signature=await subtle.sign(alg,teacherKey,proofData(room,c.peer,d.challenge))
  send(c,{proof:btoa(String.fromCharCode(...new Uint8Array(signature)))})
  return
  }
+ if(n&&d?.n===n){send(c,{ready:true,rows:sorted(),closed});return}
  if(!d||closed){send(c,{rows:sorted(),closed});return}
  if(!n){
  if(!valid(d.n)||typeof d.id!=='string'||d.id.length>64)return
@@ -156,7 +159,7 @@ $('login').onsubmit=async e=>{
  switchTo('teacher');$('code').textContent=room;hostRoom()
 }
 $('copy').onclick=async()=>{
- const url=location.href.split('#')[0]+'#'+room
+ const url=location.origin+location.pathname+'?v=3#'+room
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
 $('manual').onsubmit=async e=>{
@@ -186,16 +189,33 @@ function fail(msg){
 function connect(){
  if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
  say('선생님 방에 연결 중…');$('enter').disabled=true
- timeout=setTimeout(()=>fail('응답이 없어요.'),14000)
+ let phase='연결 서버 접속'
+ timeout=setTimeout(()=>{resetPeer();fail(phase+' 단계에서 응답이 없어요.')},22000)
  const p=peer=new Peer()
  p.on('open',()=>{
- const c=conn=p.connect(addr(),{reliable:true})
+ if(peer!==p||online)return
+ phase='교사 기기 연결';say(phase+' 중…')
+ const c=conn=p.connect(addr(),{reliable:true,serialization:'json'})
  const challenge=crypto.randomUUID()
- let trusted=false
- c.on('open',()=>send(c,{challenge}))
+ let trusted=false,hello,done=false
+ function request(){
+ if(peer!==p||closed||online||done||!c.open)return
+ send(c,hello||{challenge})
+ }
+ c.on('open',()=>{
+ phase='선생님 인증';say(phase+' 중…')
+ request()
+ const again=setInterval(()=>{
+ if(peer!==p||closed||online||done||!c.open)clearInterval(again)
+ else request()
+ },1000)
+ })
+ c.on('error',()=>{if(peer===p)fail('기기 간 연결 오류가 발생했어요.')})
  c.on('data',async d=>{
  if(peer!==p||closed||!d)return
+ if(d.hello){request();return}
  if(!trusted){
+ if(!d.proof)return
  let ok=false
  try{ok=await genuine(d.proof,proofData(room,p.id,challenge))}catch{}
  if(peer!==p||closed)return
@@ -203,9 +223,10 @@ function connect(){
  trusted=true
  const s='btc-id-'+room
  const id=sessionStorage.getItem(s)||crypto.randomUUID()
- sessionStorage.setItem(s,id);send(c,{n:nameTag,id});return
+ sessionStorage.setItem(s,id);hello={n:nameTag,id}
+ phase='참가 등록';say(phase+' 중…');request();return
  }
- if(d.error){clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
+ if(d.error){done=true;clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
  if(d.ready){
  clearTimeout(timeout);online=true;$('retry').hidden=true;start()
  say('● 연결됨 · 최고 기록을 자동으로 제출해요.')
@@ -216,7 +237,7 @@ function connect(){
  })
  c.on('close',()=>{if(peer===p)fail('연결이 끊겼어요.')})
  })
- p.on('error',()=>{if(peer===p)fail('방에 연결할 수 없어요.')})
+ p.on('error',e=>{if(peer===p&&!online)fail(e.type==='peer-unavailable'?'열려 있는 방을 찾을 수 없어요.':'연결 오류 · '+e.type)})
 }
 function resetPeer(){
  clearTimeout(timeout);$('retry').hidden=true
