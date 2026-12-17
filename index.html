@@ -30,14 +30,14 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 <div class="row"><input id="number" required type="number" aria-label="숫자 키" min="0" max="65535" value="0" style="flex:1;margin:0;width:95px"><button id="once">한 번 시도</button><button class="primary" id="auto">자동 채굴</button></div>
 <progress id="bar" max="65536" value="0"></progress><small id="count">자동 채굴 0 / 65,536</small>
 </div>
-<div role="status" id="notice"></div><button id="retry" hidden>다시 연결</button>
+<small id="network"></small><div role="status" id="notice"></div><button id="retry" hidden>다시 연결</button>
 </section>
 <section><h2><span id="total">0명</span><span id="board">우리 반 순위</span></h2>
 <table><thead><tr><th>등수</th><th>이름</th><th>연속 0</th><th>최고 키</th></tr></thead><tbody id="list"></tbody></table>
 <div id="empty"><b>000</b><p>첫 기록을 기다리고 있어요.</p></div>
 <p id="rank" role="status"></p>
 <small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 전체 해시값이 작을수록 앞서요.</small></section></article>
-<p id="rules">연결 버전 5 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
+<p id="rules">연결 버전 6 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script type="module">
@@ -78,7 +78,7 @@ function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=5"}
+$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=6"}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
 const addr=()=> 'btc-kdynt17-v2-'+room
@@ -131,6 +131,7 @@ function findLocal(){
  if(!window.BroadcastChannel)return connect()
  const id=crypto.randomUUID(),bus=localBus=new BroadcastChannel(addr())
  const link=localLink(bus,id,false)
+ $('enter').disabled=true;say('방을 찾고 있어요…')
  const timer=setTimeout(()=>{if(localBus===bus){bus.close();localBus=null;connect()}},450)
  let found=false
  bus.onmessage=({data:m})=>{
@@ -143,14 +144,38 @@ function findLocal(){
  }
  link.send({probe:true})
 }
-const opts={debug:2,config:{iceServers:[],sdpSemantics:'unified-plan'}}
+const opts={debug:2,config:{iceServers:[],iceCandidatePoolSize:2,sdpSemantics:'unified-plan'}}
+function monitor(c){
+ const pc=c.peerConnection
+ if(!pc)return
+ let candidates=0,remote=0
+ function update(){
+ if(closed||c.open||mode==='student'&&conn!==c)return
+ const state=pc.iceConnectionState
+ if(state==='closed')return
+ $('network').textContent='연결 확인 · '+pc.signalingState+' / '+state+' · 경로 '+candidates+' / '+remote
+ }
+ pc.addEventListener('icecandidate',e=>{if(e.candidate)candidates++;update()})
+ pc.addEventListener('iceconnectionstatechange',update)
+ pc.addEventListener('signalingstatechange',update)
+ const check=setInterval(async()=>{
+ if(closed||c.open||pc.signalingState==='closed'||mode==='student'&&conn!==c){clearInterval(check);if(c.open)$('network').textContent='';return}
+ try{
+ const stats=await pc.getStats();remote=0;candidates=0
+ stats.forEach(s=>{if(s.type==='remote-candidate')remote++;if(s.type==='local-candidate')candidates++})
+ update()
+ }catch{clearInterval(check)}
+ },1200)
+ update()
+}
 function hostRoom(){
  if(!teacherKey||mode!=='host'||closed)return
  if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
  say('방을 여는 중…')
- const p=peer=new Peer(addr(),{debug:2})
+ const p=peer=new Peer(addr(),opts)
  p.on('open',()=>{online=true;$('retry').hidden=true;say('● 참가 가능 · 기록을 자동 검증하고 있어요.')})
  const accept=c=>{
+ monitor(c)
  c.on('iceStateChanged',s=>{if(s==='failed')say('학교 네트워크에서 기기 연결이 차단됐어요. 직접 등록을 이용하세요.')})
  let n='',last=0
  c.on('open',()=>send(c,{hello:true}))
@@ -200,7 +225,7 @@ $('login').onsubmit=async e=>{
  switchTo('teacher');$('code').textContent=room;hostRoom()
 }
 $('copy').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=5#'+room
+ const url=location.origin+location.pathname+'?v=6#'+room
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
 $('manual').onsubmit=async e=>{
@@ -236,7 +261,8 @@ function connect(local=null,second=false){
  p.on('open',()=>{
  if(peer!==p||online)return
  phase='교사 기기 연결';say(second?'다른 경로로 다시 연결 중…':phase+' 중…')
- const c=conn=p.connect(addr(),{reliable:true,serialization:'json'})
+ const c=conn=p.connect(addr(),{reliable:true})
+ monitor(c)
  const challenge=crypto.randomUUID()
  let trusted=false,hello,done=false
  function request(){
