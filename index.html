@@ -3,13 +3,58 @@
 <title>비트코인 해시 대회</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#39281e;font:16px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dfd4c4;padding-bottom:16px;font-weight:bold}i{display:inline-block;background:#ff9817;color:white;text-align:center;width:36px;border-radius:50%;font:bold 26px/36px Arial;transform:rotate(12deg);margin-right:8px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.065em;line-height:1.2;margin:34px 0 10px}em{color:#c55400;font-style:normal}p{margin:8px 0 20px;color:#705d50}h2{margin:0 0 18px;font-size:22px;letter-spacing:-.05em}section{background:white;border:1px solid #e6dac8;border-radius:22px;padding:25px;min-width:0;box-shadow:0 4px #eee3d3}article{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}button,input,select{font:inherit;font-weight:bold;border-radius:12px;padding:12px 15px;border:1px solid #d9ccbc;background:white;color:inherit;min-width:0}input,label select{width:100%;margin:6px 0 14px}.seat{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}.seat select{height:51px;padding:12px 4px 12px 8px}button{cursor:pointer;background:#fff6e6}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#ff9e23;border-color:#ff9e23;color:#36200d}.wide{width:100%}label{font-weight:bold;display:block}small,summary{color:#725f51;font-size:14px}summary{cursor:pointer;margin:14px 0}#notice{font-size:15px;color:#10634c;font-weight:bold;min-height:26px;margin:14px 0}#code{letter-spacing:.12em;font:bold 36px monospace;display:block;margin:10px 0}#screen{background:#34251e;border-radius:16px;color:#fffcf4;padding:20px;margin:15px 0}code{display:block;word-break:break-all;font:18px/1.5 monospace;color:#e2d3c3}strong{color:#ffb33c}#score{font-size:32px}progress{width:100%;accent-color:#198065}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 3px;border-bottom:1px solid #eee5d7;overflow-wrap:anywhere}th{font-size:13px;color:#776451}td:first-child{font-weight:bold}tr.me{background:#def5eb}tbody tr:first-child td:first-child{color:#c15100}#empty{text-align:center;padding:30px 0}#empty b{display:block;font: bold 44px monospace;color:#e7c599;letter-spacing:5px}#total{float:right;font-size:16px;color:#a14a00}#rules{margin:22px 0;font-size:14px}#manual input{flex:1;width:100px;margin:0}#manual button{padding:10px} [hidden]{display:none!important}@media(max-width:740px){article{grid-template-columns:1fr}main{padding:15px}section{padding:18px}header button{font-size:13px;padding:9px}h1{margin-top:24px}code{font-size:16px}}
-dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,92vw);color:inherit}dialog::backdrop{background:#30201088}#warn{color:#ad3213;margin:0 0 12px}</style>
+dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,92vw);color:inherit}dialog::backdrop{background:#30201088}#warn{color:#ad3213;margin:0 0 12px}
+main{max-width:1240px}
+#lab{display:none}
+.play #lab,.host #lab{display:block}
+.play h1,.play #intro,.host h1,.host #intro{display:none}
+.play article,.host article{margin-top:18px}
+.play article{grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:'ctl ctl' 'lab rank'}
+.play #ctl{grid-area:ctl;padding:10px 20px;display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap}
+.play #ctl h2,.play #notice{margin:0}
+.play #lab{grid-area:lab}.play #ranking{grid-area:rank;padding:16px}
+.play #ranking h2{font-size:17px;margin-bottom:8px}.play #ranking td,.play #ranking th{font-size:13px;padding:6px 1px}
+.play #ranking tr>:nth-child(6){display:none}.play #total{font-size:13px}.play #empty{padding:10px 0}.play #empty b{font-size:26px}
+.host #lab{grid-column:1/-1;order:1}
+#lab h3{margin:26px 0 8px;font-size:19px;letter-spacing:-.03em}#lab h3:first-child{margin-top:0}
+#lab h3 span{display:inline-block;width:28px;height:28px;margin-right:8px;border-radius:50%;background:#34251e;color:#fff;font:bold 16px/28px Arial;text-align:center}
+#lab p{margin:0 0 10px;font-size:15px}
+.write{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.write input{margin:6px 0 0;font-size:20px}
+.keys{display:flex;gap:6px;margin-top:6px}.keys input{width:96px;margin:0;text-align:center;background:#fff0d6;border-color:#c55400;color:#8f3d00}.keys button{width:50px;font-size:20px;padding:0}
+#doc{margin-top:12px;font-size:18px;overflow-wrap:anywhere}
+.ch{display:inline-block;min-width:1.3em;margin:1px;padding:2px 3px;border-radius:5px;background:#f3ebdf;text-align:center;font-weight:bold;white-space:pre}
+.ch.who{background:#e4ebf3}.ch.key{background:#ffd595;color:#6d2f00}.ch.pad{background:none;box-shadow:inset 0 0 0 1px #d9ccbc;color:#8a7768;font-weight:normal}
+.ch.now{outline:3px solid #c55400}
+#blocks{display:flex;flex-wrap:wrap;gap:10px}
+.block{padding:9px 11px;text-align:left;background:#fff;border:2px solid #d9ccbc;font-weight:normal}
+.block.on{border-color:#c55400;background:#fff8ec}.block small{display:block;font-weight:bold}.block .out{display:block;margin-top:5px;font:bold 13px/1.4 monospace;color:#39281e}
+.block .ch{font-size:16px}
+#stage{border:2px solid #34251e;border-radius:16px;padding:16px;margin-top:12px}
+.line{display:grid;grid-template-columns:138px minmax(0,1fr);gap:4px 12px;align-items:center;margin:7px 0;font-size:15px;font-weight:bold}
+.bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.bits b{display:block;text-align:center;border-radius:6px;font:bold 18px/32px monospace;background:#fff;color:#39281e;box-shadow:inset 0 0 0 1.5px #b9a795}
+.bits b:nth-child(4n+5){margin-left:4px}
+.bits b.one{background:#34251e;color:#fff;box-shadow:none}.bits b.hid{background:#f6f0e7;color:transparent;box-shadow:none}
+.bits b.lead{background:#ff9e23;color:#36200d;box-shadow:none}
+.bits.pop b{animation:pop .35s backwards;animation-delay:calc(var(--i)*22ms)}
+@keyframes pop{from{opacity:0;transform:translateY(-14px)}}
+#result b{font-size:30px;line-height:58px}#result b.flip{animation:flip .4s}@keyframes flip{from{transform:rotateX(90deg)}}
+#final{position:sticky;bottom:0;z-index:1;background:#fff;margin:18px -25px 0;padding:12px 25px 14px;border-top:2px solid #34251e;box-shadow:0 -6px 14px #34251e1f}
+#final .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 12px;margin-bottom:8px}#lab #final h3{margin:0}
+#zero{font-size:19px;font-weight:bold}#zero em{font-size:28px}#lab #diff{margin:8px 0 0;min-height:1.55em}
+#score{font-size:17px}#bestText{display:block;font-weight:normal}progress{min-width:120px}
+#bestbox{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:#def5eb;border-radius:12px;padding:12px 15px;margin:14px 0;font-weight:bold}
+#bestbox .bits{flex:1 1 260px;max-width:420px}#bestbox .bits b{font-size:14px;line-height:22px}
+@media(max-width:900px){.play article{grid-template-columns:minmax(0,1fr);grid-template-areas:'ctl' 'lab' 'rank'}}
+@media(max-width:740px){.host article{grid-template-columns:minmax(0,1fr)}.write{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:1fr}.bits{gap:2px}.bits b{font-size:14px;line-height:26px;border-radius:4px}.bits b:nth-child(4n+5){margin-left:2px}#result b{font-size:19px;line-height:44px}#stage{padding:12px}#final{margin:18px -18px 0;padding:10px 18px}#zero{font-size:16px}#zero em{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bits b{animation:none!important}}
+</style>
 <dialog id="lock" aria-labelledby="lockTitle"><form id="login"><h2 id="lockTitle">선생님 확인</h2><label>교사 비밀번호<input type="password" id="pass" required autofocus autocomplete="off"></label><div id="warn" role="alert"></div><div class="row"><button type="button" id="cancel">취소</button><button class="primary" id="confirmPass" style="flex:1">확인 후 방 만들기</button></div></form></dialog>
 <main>
 <header><div><i>₿</i>비트코인 해시 대회</div><button id="host">선생님 · 방 만들기</button><button hidden id="home">처음으로</button></header>
-<h1>맨 앞에 <em>0</em>을 몇 개까지 붙일까?</h1>
-<p>거래 내용에 숫자 키를 붙여 해시를 바꿔 보세요. 맨 앞에 0이 연속으로 가장 많이 나오면 우승!</p>
-<article><section>
+<h1>장부가 <em>0과 1</em>로 바뀐다고?</h1>
+<p id="intro">장부에 글을 쓰고 키를 붙이면 0과 1로 된 해시가 나와요. 맨 앞에 0이 가장 많이 나오는 키를 찾아보세요!</p>
+<article><section id="ctl">
 <form id="join">
 <h2>우리 반 대회 참가</h2>
 <label>방 번호<input id="room" inputmode="numeric" maxlength="11" placeholder="선생님이 알려 준 숫자 6자리" autocomplete="off"></label>
@@ -23,23 +68,38 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 <div class="row"><button id="copy" class="primary">학생 링크 복사</button><button id="end">대회 마감</button><button id="reset">순위 초기화</button><button id="save">순위 저장</button></div>
 <p>학생들에게 링크나 방 번호를 알려 주세요. 대회가 끝날 때까지 이 탭을 열어 두세요.</p>
 <details><summary>연결이 안 된 학생의 기록 직접 등록</summary>
-<form id="manual" class="row"><select id="whoBan" required aria-label="반"></select><select id="whoNum" required aria-label="번호"></select><input required maxlength="12" id="who" placeholder="이름" aria-label="이름"><input required id="key" type="number" min="0" max="65535" placeholder="최고 키" aria-label="최고 키"><button>검증</button></form></details></div>
-<div id="game" hidden>
-<h2 id="player"></h2>
-<small>나 → 친구 1,000원 · 숫자 키 <b id="current">—</b></small>
-<code id="live">숫자 키를 바꿔 보세요.</code>
-<div id="screen">내 최고 기록　<strong id="score">—</strong><div id="bestkey">최고 키 —</div><code id="hash"></code></div>
-<div class="row"><input id="number" required type="number" aria-label="숫자 키" min="0" max="65535" value="0" style="flex:1;margin:0;width:95px"><button id="once">한 번 시도</button><button class="primary" id="auto">자동 채굴</button></div>
-<progress id="bar" max="65536" value="0"></progress><small id="count">자동 채굴 0 / 65,536</small>
-</div>
+<form id="manual" class="row"><select id="whoBan" required aria-label="반"></select><select id="whoNum" required aria-label="번호"></select><input required maxlength="12" id="who" placeholder="이름" aria-label="이름"><input required maxlength="60" id="whoText" placeholder="장부 내용" aria-label="장부 내용"><input required id="key" type="number" min="0" max="9999" placeholder="최고 키" aria-label="최고 키"><button>검증</button></form></details></div>
+<div id="game" hidden><h2 id="player"></h2></div>
 <small id="network"></small><div role="status" id="notice"></div><button id="retry" hidden>다시 연결</button>
 </section>
-<section><h2><span id="total">0명</span><span id="board">우리 반 순위</span></h2>
-<table><thead><tr><th>등수</th><th>반</th><th>번호</th><th>이름</th><th>연속 0</th><th>최고 키</th></tr></thead><tbody id="list"></tbody></table>
+<section id="lab">
+<h3><span>1</span>장부를 쓰고 키를 붙여요</h3>
+<div class="write"><label>장부 내용 · 누가 누구에게 얼마를 보냈나요?<input id="text" maxlength="60" value="친구에게 1000원" autocomplete="off"></label>
+<div><label for="number">키 (0~9999)</label><div class="keys"><button id="minus" aria-label="키 1 줄이기">−</button><input id="number" type="number" min="0" max="9999" value="0"><button id="plus" aria-label="키 1 늘리기">+</button></div></div></div>
+<div id="doc" aria-label="키를 붙인 장부"></div>
+<h3><span>2</span>8글자씩 잘라요 · <em id="howmany"></em></h3>
+<p>글이 길어지면 묶음이 늘어나요. 앞 묶음의 결과가 다음 묶음으로 넘어가요.</p>
+<div id="blocks"></div>
+<h3><span>3</span>한 글자씩 0과 1로 바꿔 섞어요</h3>
+<div class="row"><button id="playit" class="primary">▶ 처음부터 천천히 보기</button><button id="prev">이전</button><button id="next">다음</button><small id="where"></small></div>
+<div id="stage">
+<div class="line"><span>지금까지의 값</span><div class="bits" id="b0"></div></div>
+<div class="line"><span>글자 <span class="ch" id="letter"></span></span><div class="bits" id="b1"></div></div>
+<div class="line"><span>겹치기<br><small>같으면 0, 다르면 1</small></span><div class="bits" id="b2"></div></div>
+<div class="line"><span>섞기<br><small>곱하고 자리 옮기기</small></span><div class="bits" id="b3"></div></div>
+</div>
+<div id="final"><div class="head"><h3><span>4</span>해시 결과</h3><div id="zero"></div></div>
+<div class="bits" id="result"></div>
+<p id="diff">글자나 키를 하나만 바꿔 보세요. 결과가 얼마나 달라질까요?</p></div>
+<div id="bestbox"><div><span id="score">내 최고 기록 —</span><small id="bestText"></small></div><div class="bits" id="besth"></div></div>
+<div class="row"><button id="auto">컴퓨터로 키 빨리 찾기</button><progress id="bar" max="10000" value="0" style="flex:1" aria-label="확인한 키"></progress><small id="count"></small></div>
+</section>
+<section id="ranking"><h2><span id="total">0명</span><span id="board">우리 반 순위</span></h2>
+<table><thead><tr><th>등수</th><th>반</th><th>번호</th><th>이름</th><th>앞의 0</th><th>최고 키</th></tr></thead><tbody id="list"></tbody></table>
 <div id="empty"><b>000</b><p>첫 기록을 기다리고 있어요.</p></div>
 <p id="rank" role="status"></p>
-<small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 전체 해시값이 작을수록 앞서요.</small></section></article>
-<p id="rules">연결 버전 8 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
+<small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 해시를 수로 읽었을 때 작을수록 앞서요.</small></section></article>
+<p id="rules">연결 버전 9 · 원리를 보기 위해 만든 16칸짜리 수업용 해시예요. 0이 하나 늘 때마다 약 2배 찾기 어려워져요. 진짜 비트코인은 같은 방식으로 자르고 이어서 섞는 SHA-256을 쓰고, 결과가 256칸이에요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script type="module">
@@ -47,25 +107,39 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 const $=id=>document.getElementById(id), say=s=>$('notice').textContent=s
 // 참가자 표기는 '3반 7번 홍길동' 한 줄로 합쳐서 쓴다.
 const parts=n=>typeof n==='string'&&n===n.trim()?/^([1-6]반) ((?:[1-9]|1\d|2[0-8])번) ([가-힣a-zA-Z0-9_-][가-힣a-zA-Z0-9 _-]{0,11})$/.exec(n)?.slice(1):null
+const KEYS=10000
 const valid=n=>!!parts(n)
 const full=(ban,num,name)=>$(ban).value+'반 '+$(num).value+'번 '+$(name).value.trim()
 for(const [ids,max,unit] of [[['ban','whoBan'],6,'반'],[['num','whoNum'],28,'번']])for(const id of ids){
  $(id).add(new Option(unit==='반'?'반':'번호',''))
  for(let i=1;i<=max;i++)$(id).add(new Option(i+unit,i))
 }
-const keyOK=k=>Number.isInteger(k)&&k>=0&&k<65536
+const keyOK=k=>Number.isInteger(k)&&k>=0&&k<KEYS
+const textOK=m=>typeof m==='string'&&!!m.trim()&&m.length<=60&&!/[\u0000-\u001f]/.test(m)
 const zeros=h=>h.match(/^0*/)[0].length
-const enc=new TextEncoder(),hex=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'))
+const enc=new TextEncoder()
 let room='',nameTag='',mode='',peer,conn,best,closed=false,running=false,pos=0,online=false,timeout,dirty=false,round=1
 // 회차마다 해시 재료가 달라져서, 초기화 전에 찾은 키를 다시 쓸 수 없다.
 const salt=()=>round>1?room+'-'+round:room
 const records=new Map(), clients=new Set(),owners=new Map()
-async function digest(n,k){
- const s=salt(),value=['나 → 친구 1,000원',s,n,k].join('|')
- const buf=await crypto.subtle.digest('SHA-256',enc.encode(value))
- return {n,k,s,h:Array.from(new Uint8Array(buf),b=>hex[b]).join('')}
+// ---- 수업용 16비트 해시: 8글자씩 잘라 한 글자(16비트)씩 겹치고 섞는다. 보안용이 아니다. ----
+const START=0b0110101000001001,SIZE=8
+const bin=v=>v.toString(2).padStart(16,'0')
+function mix(x){
+ x=(x+0x3C6F)&0xffff
+ x=Math.imul(x,0x9E3B)&0xffff;x^=x>>>7
+ x=Math.imul(x,0xB5AD)&0xffff;return x^x>>>9
 }
-const sorted=()=>Array.from(records.values()).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)
+// 이름표 + 장부 + 키. 이름표가 있어서 친구의 키를 베껴도 같은 결과가 나오지 않는다.
+const docParts=(n,m,k)=>[(round>1?round+'회차 ':'')+(n?parts(n).slice(0,2).join(''):'선생님')+' ',m,' 키'+k]
+const pad=t=>t.padEnd(Math.ceil(t.length/SIZE)*SIZE,'\0')
+function hash(t){
+ let v=START
+ for(let i=0;i<t.length;i++)v=mix(v^t.charCodeAt(i))
+ return v
+}
+const digest=(n,m,k)=>({n,m,k,s:salt(),h:bin(hash(pad(docParts(n,m,k).join(''))))})
+const sorted=()=>Array.from(records.values(),({n,k,h})=>({n,k,h})).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)
 function render(rows){
  $('total').textContent=rows.length+'명'
  $('empty').hidden=!!rows.length
@@ -79,21 +153,20 @@ function render(rows){
  tr.title=h
  })
 }
-async function verify(n,k){
- if(closed||!valid(n)||!keyOK(k))return
- const r=await digest(n,k)
- if(r.s!==salt())return
- if(!closed&&(!records.has(n)||r.h<records.get(n).h)){records.set(n,r);dirty=true}
+function verify(n,m,k){
+ if(closed||!valid(n)||!textOK(m)||!keyOK(k))return
+ const r=digest(n,m,k)
+ if((!records.has(n)||r.h<records.get(n).h)){records.set(n,r);dirty=true}
  return r
 }
 function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=8"}
+$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=9"}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
-const addr=()=> 'btc-kdynt17-v2-'+room
+const addr=()=> 'btc-kdynt17-v3-'+room
 function send(c,data){if(c?.open)c.send(data)}
 function broadcast(){
  const rows=sorted()
@@ -206,7 +279,7 @@ function hostRoom(){
  n=d.n;owners.set(n,d.id);clients.add(c);send(c,{ready:true,rows:sorted(),round});return
  }
  if(Date.now()-last<80)return
- last=Date.now();if((d.r??1)===round)verify(n,d.k)
+ last=Date.now();if((d.r??1)===round)verify(n,d.m,d.k)
  })
  c.on('close',()=>clients.delete(c))
  }
@@ -234,15 +307,15 @@ $('login').onsubmit=async e=>{
  teacherKey=key;$('lock').close()
 
  mode='host';room=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
- switchTo('teacher');$('code').textContent=room;hostRoom()
+ switchTo('teacher');document.body.className='host';paint();$('code').textContent=room;hostRoom()
 }
 $('copy').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=8#'+room
+ const url=location.origin+location.pathname+'?v=9#'+room
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
-$('manual').onsubmit=async e=>{
- e.preventDefault();const r=await verify(full('whoBan','whoNum','who'),$('key').valueAsNumber)
- say(r?r.n+' · 연속 0 '+zeros(r.h)+'개 확인. 최고 기록만 반영해요.':'반, 번호, 이름, 키를 확인해 주세요.')
+$('manual').onsubmit=e=>{
+ e.preventDefault();const r=verify(full('whoBan','whoNum','who'),$('whoText').value,$('key').valueAsNumber)
+ say(r?r.n+' · 맨 앞 0 '+zeros(r.h)+'개 확인. 최고 기록만 반영해요.':'반, 번호, 이름, 장부 내용, 키를 확인해 주세요.')
 }
 $('end').onclick=()=>{
  if(!confirm('현재 순위로 마감할까요? 이후 기록은 받지 않아요.'))return
@@ -254,31 +327,30 @@ $('reset').onclick=()=>{
  say('순위를 초기화했어요. '+round+'회차 기록을 받고 있어요.')
 }
 function newRound(){
- closed=running=false;best=null;pos=0
- for(const id of ['auto','once','end','copy','enter','practice'])$(id).disabled=false
+ closed=running=false;best=null;pos=0;before=null
+ for(const id of ['auto','end','copy','enter','practice'])$(id).disabled=false
  $('manual').hidden=false
- $('auto').textContent='자동 채굴';$('bar').value=0;$('count').textContent='자동 채굴 0 / 65,536'
- $('number').value=0;$('current').textContent='—';$('live').textContent='숫자 키를 바꿔 보세요.'
- $('score').textContent='—';$('bestkey').textContent='최고 키 —';$('hash').replaceChildren()
+ $('number').value=0;autoText();showBest();paint()
  $('board').textContent='우리 반 순위 · '+round+'회차'
  $('player').textContent=nameTag+' · '+salt()
 }
 function finish(){
  closed=true;running=false;$('board').textContent='최종 순위'
- for(const id of ['auto','once','end','copy','enter','practice'])$(id).disabled=true
+ autoText()
+ for(const id of ['auto','end','copy','enter','practice'])$(id).disabled=true
  $('retry').hidden=$('manual').hidden=true;say('대회가 끝났어요. 최종 순위를 확인하세요.')
 }
 $('save').onclick=()=>{
  const rows=sorted().map(({n,k,h},i)=>[i+1,...parts(n),zeros(h),k,h].join('\t'))
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob(['\ufeff등수\t반\t번호\t이름\t연속 0\t키\tSHA-256\n'+rows.join('\n')],{type:'text/plain'}))
+ a.href=URL.createObjectURL(new Blob(['\ufeff등수\t반\t번호\t이름\t앞의 0\t키\t해시\n'+rows.join('\n')],{type:'text/plain'}))
  a.download='해시대회-'+salt()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function fail(msg){
  $('network').textContent=''
  if(closed)return
  clearTimeout(timeout);online=false;$('retry').hidden=false;$('enter').disabled=false
- say(msg+(mode==='host'?' 다시 연결하거나 직접 등록하세요.':' 방 번호를 확인하세요. 연결이 어려우면 방 번호를 유지한 채 혼자 연습 후 최고 키를 선생님께 보여 주세요.'))
+ say(msg+(mode==='host'?' 다시 연결하거나 직접 등록하세요.':' 방 번호를 확인하세요. 연결이 어려우면 방 번호를 유지한 채 혼자 연습 후 장부 내용과 최고 키를 선생님께 보여 주세요.'))
 }
 function connect(local=null,second=false){
  if(!local&&!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
@@ -326,7 +398,7 @@ function connect(local=null,second=false){
  if(d.ready){
  clearTimeout(timeout);online=true;$('retry').hidden=true;start()
  say('● 연결됨 · '+(local?'동일 브라우저':'기기 간 직접 연결')+' · 최고 기록 자동 제출')
- if(best)send(c,{k:best.k,r:round})
+ if(best)send(c,{m:best.m,k:best.k,r:round})
  }
  if(d.rows)render(d.rows)
  if(d.closed)finish()
@@ -347,45 +419,130 @@ function join(solo){
  if(!valid(nameTag))return say('이름을 한글, 영문, 숫자, 공백, - 또는 _로 입력하세요.')
  if((!solo||room)&&!(solo?/^\d{6}(-\d+)?$/:/^\d{6}$/).test(room))return say('방 번호 6자리를 확인해 주세요.')
  mode=solo?'solo':'student'
- if(solo){room=room||'연습';start();$('board').textContent='내 연습 기록';say('연습 모드 · '+room+' · 반 순위에 자동 제출되지 않아요.')}
+ if(solo){round=Number(room.split('-')[1]||1);room=room.split('-')[0]||'연습';start();$('board').textContent='내 연습 기록';say('연습 모드 · '+room+' · 반 순위에 자동 제출되지 않아요.')}
  else findLocal()
 }
 $('join').onsubmit=e=>{e.preventDefault();join(false)}
 $('practice').onclick=()=>join(true)
 function start(){
- switchTo('game');$('player').textContent=nameTag+' · '+salt()
+ switchTo('game');document.body.className='play';$('player').textContent=nameTag+' · '+salt();paint()
 }
-function show(results){
- const last=results.at(-1)
- if(closed||last.s!==salt())return
- $('current').textContent=last.k;$('live').textContent=last.h
- const r=results.reduce((a,b)=>a.h<b.h?a:b)
- if(best&&best.h<=r.h)return
- best=r;const z=zeros(r.h)
- $('score').textContent='0이 '+z+'개';$('bestkey').textContent='최고 키 '+r.k
- const mark=document.createElement('strong');mark.textContent=r.h.slice(0,z)
- $('hash').replaceChildren(mark,r.h.slice(z))
+// ---- 해시 과정 보여 주기 ----
+let before=null,steps=[],at=0,timer=null,autoBest=null
+const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function bits(id,h,{lead=0,pop=false,old=null}={}){
+ $(id).className='bits'+(pop?' pop':'')
+ $(id).replaceChildren(...Array.from(h||' '.repeat(16),(v,i)=>{
+ const b=el('b',v===' '?'hid':i<lead?'lead':v==='1'?'one':'',v===' '?'0':v)
+ if(old&&old[i]!==v)b.classList.add('flip')
+ b.style.setProperty('--i',i);return b
+ }))
+ $(id).setAttribute('role','img');$(id).setAttribute('aria-label',h||'아직 계산 전')
+}
+function chip(c){
+ return c.v==='\0'?el('span','ch pad','·'):el('span','ch '+c.type,c.v)
+}
+let chars=[]
+function paint(){
+ stop()
+ const m=$('text').value,k=$('number').valueAsNumber
+ if(!textOK(m)||!keyOK(k)){$('diff').textContent='장부 내용을 쓰고, 키는 0부터 9999 사이로 넣어 주세요.';return}
+ const p=docParts(nameTag,m,k)
+ chars=p.flatMap((t,i)=>t.split('').map(v=>({v,type:['who','','key'][i]})))
+ $('doc').replaceChildren(...chars.map(chip))
+ while(chars.length%SIZE)chars.push({v:'\0',type:'pad'})
+ let v=START
+ steps=chars.map(c=>{const code=c.v.charCodeAt(0),x=v^code,out=mix(x),st=[v,code,x,out].map(bin);v=out;return st})
+ $('howmany').textContent=chars.length/SIZE+'묶음'
+ at=steps.length*3-1;draw()
+ const r=digest(nameTag,m,k)
+ if(before&&before!==r.h){
+ const d=Array.from(r.h).filter((v,i)=>v!==before[i]).length
+ $('diff').textContent='방금 바꾼 것 때문에 16칸 중 '+d+'칸이 바뀌었어요.'
+ }
+ before=r.h;record(r)
+}
+let shown=''
+function draw(pop=false){
+ const i=Math.floor(at/3),phase=at%3,st=steps[i],now=Math.floor(i/SIZE),end=at===steps.length*3-1
+ if(!st)return
+ $('blocks').replaceChildren(...Array.from({length:steps.length/SIZE},(_,b)=>{
+ const card=el('button','block'+(b===now?' on':''),'')
+ card.append(el('small','',(b+1)+'번째 묶음'))
+ for(let j=b*SIZE;j<(b+1)*SIZE;j++){const e=chip(chars[j]);if(j===i)e.classList.add('now');card.append(e)}
+ const last=(b+1)*SIZE*3-1
+ card.append(el('span','out','→ '+(at>=last?steps[(b+1)*SIZE-1][3]:'?')))
+ card.onclick=()=>{stop();at=b*SIZE*3;draw(true)}
+ return card
+ }))
+ const c=chars[i]
+ $('letter').textContent=c.v==='\0'?'·':c.v;$('letter').className='ch '+c.type
+ bits('b0',st[0],{pop:pop&&!phase});bits('b1',st[1],{pop:pop&&!phase})
+ bits('b2',phase>0?st[2]:'',{pop:pop&&phase===1});bits('b3',phase>1?st[3]:'',{pop:pop&&phase===2})
+ $('where').textContent=(now+1)+'번째 묶음 · '+(i%SIZE+1)+'번째 글자'+(c.v==='\0'?' (빈칸은 0으로 채워요)':'')
+ $('prev').disabled=!at;$('next').disabled=end
+ const h=end?st[3]:'',z=end?zeros(h):0
+ bits('result',h,{lead:z,old:end&&!running?shown:null});shown=h
+ $('zero').replaceChildren(...end?['맨 앞에 0이 ',el('em','',z+'개')]:['마지막 묶음까지 섞으면 결과가 나와요.'])
+}
+function stop(){
+ clearTimeout(timer);timer=null;$('playit').textContent='▶ 처음부터 천천히 보기'
+}
+function tick(){
+ if(at>=steps.length*3-1)return stop()
+ at++;draw(true)
+ // 처음 두 글자는 천천히, 그다음부터는 빠르게
+ timer=setTimeout(tick,at<6?1500:at<12?700:170)
+}
+$('playit').onclick=()=>{
+ if(timer)return stop()
+ halt();at=0;draw(true);$('playit').textContent='⏸ 멈추기';timer=setTimeout(tick,1500)
+}
+$('next').onclick=()=>{stop();halt();if(at<steps.length*3-1){at++;draw(true)}}
+$('prev').onclick=()=>{stop();halt();if(at){at--;draw()}}
+$('text').oninput=()=>{halt();pos=0;autoBest=null;autoText();paint()}
+$('number').oninput=()=>{halt();paint()}
+const nudge=d=>{halt();$('number').value=(($('number').valueAsNumber||0)+d+KEYS)%KEYS;paint()}
+$('plus').onclick=()=>nudge(1);$('minus').onclick=()=>nudge(-1)
+function showBest(){
+ $('score').textContent=best?'내 최고 기록 · 앞의 0 '+zeros(best.h)+'개 · 키 '+best.k:'내 최고 기록 —'
+ $('besth').hidden=!best;$('bestText').textContent=best?'장부 · '+best.m:''
+ if(best)bits('besth',best.h,{lead:zeros(best.h)})
+}
+function record(r){
+ if(closed||best&&best.h<=r.h)return
+ best=r;showBest()
  if(mode==='solo')render([r])
 }
-setInterval(()=>{if(mode==='student'&&online&&best&&!closed)send(conn,{k:best.k,r:round})},750)
-$('once').onclick=async()=>{
- const k=$('number').valueAsNumber
- if(!keyOK(k))return $('number').reportValidity()
- show([await digest(nameTag,k)]);$('number').value=(k+1)%65536
+setInterval(()=>{if(mode==='student'&&online&&best&&!closed)send(conn,{m:best.m,k:best.k,r:round})},750)
+// ---- 키 빨리 찾기 ----
+function autoText(){
+ $('auto').textContent=running?'잠깐 멈추기':pos>=KEYS?'다시 찾기':pos?'이어서 찾기':'컴퓨터로 키 빨리 찾기'
+ $('bar').value=pos;$('count').textContent='키 '+pos.toLocaleString()+' / 10,000개 확인'
 }
-async function batch(){
- if(!running||closed)return
- if(pos>=65536)return
- const out=await Promise.all(Array.from({length:128},(_,j)=>digest(nameTag,pos+j)))
- if(out[0].s!==salt())return
- show(out);pos+=128;$('bar').value=pos
- $('count').textContent='자동 채굴 '+pos.toLocaleString()+' / 65,536'
- if(pos===65536){running=false;$('auto').disabled=true;$('auto').textContent='채굴 완료'}
- else if(running)setTimeout(batch,80)
+function halt(){if(running){running=false;autoText()}}
+let job=0
+function batch(id){
+ if(!running||closed||id!==job)return
+ const m=$('text').value
+ for(let i=0;i<20;i++,pos++){
+ const r=digest(nameTag,m,pos)
+ if(!autoBest||r.h<autoBest.h)autoBest=r
+ }
+ record(autoBest)
+ const done=pos>=KEYS
+ $('number').value=done?autoBest.k:pos-1
+ if(done)running=false
+ autoText();paint()
+ if(done)$('diff').textContent='키 10,000개를 모두 확인했어요. 이 장부에서 가장 좋은 키는 '+autoBest.k+'이에요.'
+ else setTimeout(batch,80,id)
 }
 $('auto').onclick=()=>{
- if(running){running=false;$('auto').textContent='계속 채굴';$('auto').disabled=true;setTimeout(()=>{$('auto').disabled=closed||pos>=65536},250)}
- else{running=true;$('auto').textContent='일시 정지';batch()}
+ if(running)return halt()
+ if(!textOK($('text').value))return paint()
+ if(pos>=KEYS||!pos){pos=0;autoBest=null}
+ running=true;autoText();batch(++job)
 }
+autoText();showBest()
 window.addEventListener('beforeunload',e=>{if(mode==='host'&&!closed&&records.size){e.preventDefault();e.returnValue=true}})
 </script></html>
