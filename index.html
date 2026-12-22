@@ -2,7 +2,7 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>비트코인 해시 대회</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#39281e;font:16px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dfd4c4;padding-bottom:16px;font-weight:bold}i{display:inline-block;background:#ff9817;color:white;text-align:center;width:36px;border-radius:50%;font:bold 26px/36px Arial;transform:rotate(12deg);margin-right:8px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.065em;line-height:1.2;margin:34px 0 10px}em{color:#c55400;font-style:normal}p{margin:8px 0 20px;color:#705d50}h2{margin:0 0 18px;font-size:22px;letter-spacing:-.05em}section{background:white;border:1px solid #e6dac8;border-radius:22px;padding:25px;min-width:0;box-shadow:0 4px #eee3d3}article{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}button,input{font:inherit;font-weight:bold;border-radius:12px;padding:12px 15px;border:1px solid #d9ccbc;background:white;color:inherit;min-width:0}input{width:100%;margin:6px 0 14px}button{cursor:pointer;background:#fff6e6}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#ff9e23;border-color:#ff9e23;color:#36200d}.wide{width:100%}label{font-weight:bold;display:block}small,summary{color:#725f51;font-size:14px}summary{cursor:pointer;margin:14px 0}#notice{font-size:15px;color:#10634c;font-weight:bold;min-height:26px;margin:14px 0}#code{letter-spacing:.12em;font:bold 36px monospace;display:block;margin:10px 0}#screen{background:#34251e;border-radius:16px;color:#fffcf4;padding:20px;margin:15px 0}code{display:block;word-break:break-all;font:18px/1.5 monospace;color:#e2d3c3}strong{color:#ffb33c}#score{font-size:32px}progress{width:100%;accent-color:#198065}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 3px;border-bottom:1px solid #eee5d7;overflow-wrap:anywhere}th{font-size:13px;color:#776451}td:first-child{font-weight:bold}tr.me{background:#def5eb}tbody tr:first-child td:first-child{color:#c15100}#empty{text-align:center;padding:30px 0}#empty b{display:block;font: bold 44px monospace;color:#e7c599;letter-spacing:5px}#total{float:right;font-size:16px;color:#a14a00}#rules{margin:22px 0;font-size:14px}#manual input{flex:1;width:100px;margin:0}#manual button{padding:10px} [hidden]{display:none!important}@media(max-width:740px){article{grid-template-columns:1fr}main{padding:15px}section{padding:18px}header button{font-size:13px;padding:9px}h1{margin-top:24px}code{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#39281e;font:16px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dfd4c4;padding-bottom:16px;font-weight:bold}i{display:inline-block;background:#ff9817;color:white;text-align:center;width:36px;border-radius:50%;font:bold 26px/36px Arial;transform:rotate(12deg);margin-right:8px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.065em;line-height:1.2;margin:34px 0 10px}em{color:#c55400;font-style:normal}p{margin:8px 0 20px;color:#705d50}h2{margin:0 0 18px;font-size:22px;letter-spacing:-.05em}section{background:white;border:1px solid #e6dac8;border-radius:22px;padding:25px;min-width:0;box-shadow:0 4px #eee3d3}article{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}button,input,select{font:inherit;font-weight:bold;border-radius:12px;padding:12px 15px;border:1px solid #d9ccbc;background:white;color:inherit;min-width:0}input,label select{width:100%;margin:6px 0 14px}.seat{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}.seat select{height:51px;padding:12px 4px 12px 8px}button{cursor:pointer;background:#fff6e6}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#ff9e23;border-color:#ff9e23;color:#36200d}.wide{width:100%}label{font-weight:bold;display:block}small,summary{color:#725f51;font-size:14px}summary{cursor:pointer;margin:14px 0}#notice{font-size:15px;color:#10634c;font-weight:bold;min-height:26px;margin:14px 0}#code{letter-spacing:.12em;font:bold 36px monospace;display:block;margin:10px 0}#screen{background:#34251e;border-radius:16px;color:#fffcf4;padding:20px;margin:15px 0}code{display:block;word-break:break-all;font:18px/1.5 monospace;color:#e2d3c3}strong{color:#ffb33c}#score{font-size:32px}progress{width:100%;accent-color:#198065}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 3px;border-bottom:1px solid #eee5d7;overflow-wrap:anywhere}th{font-size:13px;color:#776451}td:first-child{font-weight:bold}tr.me{background:#def5eb}tbody tr:first-child td:first-child{color:#c15100}#empty{text-align:center;padding:30px 0}#empty b{display:block;font: bold 44px monospace;color:#e7c599;letter-spacing:5px}#total{float:right;font-size:16px;color:#a14a00}#rules{margin:22px 0;font-size:14px}#manual input{flex:1;width:100px;margin:0}#manual button{padding:10px} [hidden]{display:none!important}@media(max-width:740px){article{grid-template-columns:1fr}main{padding:15px}section{padding:18px}header button{font-size:13px;padding:9px}h1{margin-top:24px}code{font-size:16px}}
 dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,92vw);color:inherit}dialog::backdrop{background:#30201088}#warn{color:#ad3213;margin:0 0 12px}</style>
 <dialog id="lock" aria-labelledby="lockTitle"><form id="login"><h2 id="lockTitle">선생님 확인</h2><label>교사 비밀번호<input type="password" id="pass" required autofocus autocomplete="off"></label><div id="warn" role="alert"></div><div class="row"><button type="button" id="cancel">취소</button><button class="primary" id="confirmPass" style="flex:1">확인 후 방 만들기</button></div></form></dialog>
 <main>
@@ -12,16 +12,18 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 <article><section>
 <form id="join">
 <h2>우리 반 대회 참가</h2>
-<label>방 번호<input id="room" inputmode="numeric" maxlength="6" placeholder="선생님이 알려 준 숫자 6자리" autocomplete="off"></label>
-<label>이름 또는 별명<input id="nick" maxlength="12" placeholder="예) 07번 감자" required autocomplete="off"></label>
-<p><small>순위표에 표시돼요. 실명 대신 번호와 별명을 권장해요.</small></p>
+<label>방 번호<input id="room" inputmode="numeric" maxlength="11" placeholder="선생님이 알려 준 숫자 6자리" autocomplete="off"></label>
+<div class="seat"><label>반<select id="ban" required></select></label>
+<label>번호<select id="num" required></select></label>
+<label>이름<input id="nick" maxlength="12" placeholder="이름" required autocomplete="off"></label></div>
+<p><small>반, 번호, 이름이 순위표에 표시돼요.</small></p>
 <div class="row"><button class="primary" id="enter" style="flex:1">참가하기</button><button type="button" id="practice">혼자 연습</button></div>
 </form>
 <div id="teacher" hidden><h2>선생님 진행 화면</h2>방 번호<b id="code"></b>
-<div class="row"><button id="copy" class="primary">학생 링크 복사</button><button id="end">대회 마감</button><button id="save">순위 저장</button></div>
+<div class="row"><button id="copy" class="primary">학생 링크 복사</button><button id="end">대회 마감</button><button id="reset">순위 초기화</button><button id="save">순위 저장</button></div>
 <p>학생들에게 링크나 방 번호를 알려 주세요. 대회가 끝날 때까지 이 탭을 열어 두세요.</p>
 <details><summary>연결이 안 된 학생의 기록 직접 등록</summary>
-<form id="manual" class="row"><input required maxlength="12" id="who" placeholder="이름" aria-label="이름"><input required id="key" type="number" min="0" max="65535" placeholder="최고 키" aria-label="최고 키"><button>검증</button></form></details></div>
+<form id="manual" class="row"><select id="whoBan" required aria-label="반"></select><select id="whoNum" required aria-label="번호"></select><input required maxlength="12" id="who" placeholder="이름" aria-label="이름"><input required id="key" type="number" min="0" max="65535" placeholder="최고 키" aria-label="최고 키"><button>검증</button></form></details></div>
 <div id="game" hidden>
 <h2 id="player"></h2>
 <small>나 → 친구 1,000원 · 숫자 키 <b id="current">—</b></small>
@@ -33,44 +35,54 @@ dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,
 <small id="network"></small><div role="status" id="notice"></div><button id="retry" hidden>다시 연결</button>
 </section>
 <section><h2><span id="total">0명</span><span id="board">우리 반 순위</span></h2>
-<table><thead><tr><th>등수</th><th>이름</th><th>연속 0</th><th>최고 키</th></tr></thead><tbody id="list"></tbody></table>
+<table><thead><tr><th>등수</th><th>반</th><th>번호</th><th>이름</th><th>연속 0</th><th>최고 키</th></tr></thead><tbody id="list"></tbody></table>
 <div id="empty"><b>000</b><p>첫 기록을 기다리고 있어요.</p></div>
 <p id="rank" role="status"></p>
 <small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 전체 해시값이 작을수록 앞서요.</small></section></article>
-<p id="rules">연결 버전 7 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
+<p id="rules">연결 버전 8 · 수업용 SHA-256 실험 · 키는 0부터 65,535까지 사용할 수 있어요. 0이 하나 늘 때마다 찾기 어려워지는 정도는 약 16배예요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script type="module">
 'use strict'
 const $=id=>document.getElementById(id), say=s=>$('notice').textContent=s
-const valid=n=>typeof n==='string'&&/^[가-힣a-zA-Z0-9 _-]{1,12}$/.test(n)&&n===n.trim()&&!!n
+// 참가자 표기는 '3반 7번 홍길동' 한 줄로 합쳐서 쓴다.
+const parts=n=>typeof n==='string'&&n===n.trim()?/^([1-6]반) ((?:[1-9]|1\d|2[0-8])번) ([가-힣a-zA-Z0-9_-][가-힣a-zA-Z0-9 _-]{0,11})$/.exec(n)?.slice(1):null
+const valid=n=>!!parts(n)
+const full=(ban,num,name)=>$(ban).value+'반 '+$(num).value+'번 '+$(name).value.trim()
+for(const [ids,max,unit] of [[['ban','whoBan'],6,'반'],[['num','whoNum'],28,'번']])for(const id of ids){
+ $(id).add(new Option(unit==='반'?'반':'번호',''))
+ for(let i=1;i<=max;i++)$(id).add(new Option(i+unit,i))
+}
 const keyOK=k=>Number.isInteger(k)&&k>=0&&k<65536
 const zeros=h=>h.match(/^0*/)[0].length
 const enc=new TextEncoder(),hex=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,'0'))
-let room='',nameTag='',mode='',peer,conn,best,closed=false,running=false,pos=0,online=false,timeout,dirty=false
+let room='',nameTag='',mode='',peer,conn,best,closed=false,running=false,pos=0,online=false,timeout,dirty=false,round=1
+// 회차마다 해시 재료가 달라져서, 초기화 전에 찾은 키를 다시 쓸 수 없다.
+const salt=()=>round>1?room+'-'+round:room
 const records=new Map(), clients=new Set(),owners=new Map()
 async function digest(n,k){
- const value=['나 → 친구 1,000원',room,n,k].join('|')
+ const s=salt(),value=['나 → 친구 1,000원',s,n,k].join('|')
  const buf=await crypto.subtle.digest('SHA-256',enc.encode(value))
- return {n,k,h:Array.from(new Uint8Array(buf),b=>hex[b]).join('')}
+ return {n,k,s,h:Array.from(new Uint8Array(buf),b=>hex[b]).join('')}
 }
 const sorted=()=>Array.from(records.values()).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)
 function render(rows){
  $('total').textContent=rows.length+'명'
  $('empty').hidden=!!rows.length
- $('list').replaceChildren()
+ $('list').replaceChildren();$('rank').textContent=''
  let rank=0
  rows.forEach(({n,k,h},i)=>{
  if(!i||h!==rows[i-1].h)rank=i+1
  const tr=$('list').insertRow()
  if(n===nameTag){tr.className='me';$('rank').textContent='내 순위 '+rank+'등 / '+rows.length+'명'}
- for(const v of [rank+'등',n,zeros(h)+'개',k])tr.insertCell().textContent=v
+ for(const v of [rank+'등',...parts(n),zeros(h)+'개',k])tr.insertCell().textContent=v
  tr.title=h
  })
 }
 async function verify(n,k){
  if(closed||!valid(n)||!keyOK(k))return
  const r=await digest(n,k)
+ if(r.s!==salt())return
  if(!closed&&(!records.has(n)||r.h<records.get(n).h)){records.set(n,r);dirty=true}
  return r
 }
@@ -78,7 +90,7 @@ function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=7"}
+$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=8"}
 const invited=location.hash.slice(1)
 if(/^\d{6}$/.test(invited))$('room').value=invited
 const addr=()=> 'btc-kdynt17-v2-'+room
@@ -86,18 +98,18 @@ function send(c,data){if(c?.open)c.send(data)}
 function broadcast(){
  const rows=sorted()
  render(rows)
- for(const c of clients)send(c,{rows,closed})
+ for(const c of clients)send(c,{rows,closed,round})
  dirty=false
 }
 setInterval(()=>{if(dirty)broadcast()},350)
-const [salt,iv,box,pub]=["sEc34xh14bAyF/WDKNpJAYOGxmEbwegR","2lPPIHf7Dj0162GE","u1/RiIXloELNPzr/ggCJCS1xEKTNOCee8ekD+IaD5Cc0DRbSC5XVoh9Env5jAat8SaTdAx2iUAOjB35jZwvwVWo+G5JGqhVFgkr/FKJkivYTC9JVRg5RMj2PFrM97J4fyDznEGVMf6Nh+oIa7riovmxbzZCwLAkIBhT38wY2c4A6AwpPI5gcpsifWFFUmTbmWf80Cm+RvTv+PQ==","MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVVUrY8fcFPQr1ZGxAdxOodPMusEqlaxrWvvKlBKAPspmjLr6DN7OUd0ya3DXR/LhjBIXWBN4XOLUMBZN7oEgLQ=="]
+const [kdfSalt,iv,box,pub]=["sEc34xh14bAyF/WDKNpJAYOGxmEbwegR","2lPPIHf7Dj0162GE","u1/RiIXloELNPzr/ggCJCS1xEKTNOCee8ekD+IaD5Cc0DRbSC5XVoh9Env5jAat8SaTdAx2iUAOjB35jZwvwVWo+G5JGqhVFgkr/FKJkivYTC9JVRg5RMj2PFrM97J4fyDznEGVMf6Nh+oIa7riovmxbzZCwLAkIBhT38wY2c4A6AwpPI5gcpsifWFFUmTbmWf80Cm+RvTv+PQ==","MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVVUrY8fcFPQr1ZGxAdxOodPMusEqlaxrWvvKlBKAPspmjLr6DN7OUd0ya3DXR/LhjBIXWBN4XOLUMBZN7oEgLQ=="]
 const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
 const ec={name:'ECDSA',namedCurve:'P-256'},alg={name:'ECDSA',hash:'SHA-256'}
 const subtle=crypto.subtle
 let teacherKey=null
 async function unlock(pass){
  const base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
- const key=await subtle.deriveKey({name:'PBKDF2',salt:bytes(salt),iterations:1000000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
+ const key=await subtle.deriveKey({name:'PBKDF2',salt:bytes(kdfSalt),iterations:1000000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
  const raw=await subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(box))
  return subtle.importKey('pkcs8',raw,ec,false,['sign'])
 }
@@ -186,15 +198,15 @@ function hostRoom(){
  send(c,{proof:btoa(String.fromCharCode(...new Uint8Array(signature)))})
  return
  }
- if(n&&d?.n===n){send(c,{ready:true,rows:sorted(),closed});return}
- if(!d||closed){send(c,{rows:sorted(),closed});return}
+ if(n&&d?.n===n){send(c,{ready:true,rows:sorted(),closed,round});return}
+ if(!d||closed){send(c,{rows:sorted(),closed,round});return}
  if(!n){
  if(!valid(d.n)||typeof d.id!=='string'||d.id.length>64)return
  if(owners.has(d.n)&&owners.get(d.n)!==d.id)return send(c,{error:'이미 사용 중인 이름이에요. 다른 이름으로 참가해 주세요.'})
- n=d.n;owners.set(n,d.id);clients.add(c);send(c,{ready:true,rows:sorted()});return
+ n=d.n;owners.set(n,d.id);clients.add(c);send(c,{ready:true,rows:sorted(),round});return
  }
  if(Date.now()-last<80)return
- last=Date.now();verify(n,d.k)
+ last=Date.now();if((d.r??1)===round)verify(n,d.k)
  })
  c.on('close',()=>clients.delete(c))
  }
@@ -225,16 +237,31 @@ $('login').onsubmit=async e=>{
  switchTo('teacher');$('code').textContent=room;hostRoom()
 }
 $('copy').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=7#'+room
+ const url=location.origin+location.pathname+'?v=8#'+room
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
 $('manual').onsubmit=async e=>{
- e.preventDefault();const r=await verify($('who').value.trim(),$('key').valueAsNumber)
- say(r?r.n+' · 연속 0 '+zeros(r.h)+'개 확인. 최고 기록만 반영해요.':'이름과 키를 확인해 주세요.')
+ e.preventDefault();const r=await verify(full('whoBan','whoNum','who'),$('key').valueAsNumber)
+ say(r?r.n+' · 연속 0 '+zeros(r.h)+'개 확인. 최고 기록만 반영해요.':'반, 번호, 이름, 키를 확인해 주세요.')
 }
 $('end').onclick=()=>{
  if(!confirm('현재 순위로 마감할까요? 이후 기록은 받지 않아요.'))return
  closed=true;broadcast();finish()
+}
+$('reset').onclick=()=>{
+ if(!confirm('순위를 초기화할까요?\n모든 학생의 기록이 사라지고 새 회차가 시작돼요. 필요하면 먼저 [순위 저장]을 눌러 주세요.'))return
+ round++;records.clear();newRound();broadcast()
+ say('순위를 초기화했어요. '+round+'회차 기록을 받고 있어요.')
+}
+function newRound(){
+ closed=running=false;best=null;pos=0
+ for(const id of ['auto','once','end','copy','enter','practice'])$(id).disabled=false
+ $('manual').hidden=false
+ $('auto').textContent='자동 채굴';$('bar').value=0;$('count').textContent='자동 채굴 0 / 65,536'
+ $('number').value=0;$('current').textContent='—';$('live').textContent='숫자 키를 바꿔 보세요.'
+ $('score').textContent='—';$('bestkey').textContent='최고 키 —';$('hash').replaceChildren()
+ $('board').textContent='우리 반 순위 · '+round+'회차'
+ $('player').textContent=nameTag+' · '+salt()
 }
 function finish(){
  closed=true;running=false;$('board').textContent='최종 순위'
@@ -242,10 +269,10 @@ function finish(){
  $('retry').hidden=$('manual').hidden=true;say('대회가 끝났어요. 최종 순위를 확인하세요.')
 }
 $('save').onclick=()=>{
- const rows=sorted().map(({n,k,h},i)=>[i+1,n,zeros(h),k,h].join('\t'))
+ const rows=sorted().map(({n,k,h},i)=>[i+1,...parts(n),zeros(h),k,h].join('\t'))
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob(['\ufeff등수\t이름\t연속 0\t키\tSHA-256\n'+rows.join('\n')],{type:'text/plain'}))
- a.download='해시대회-'+room+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ a.href=URL.createObjectURL(new Blob(['\ufeff등수\t반\t번호\t이름\t연속 0\t키\tSHA-256\n'+rows.join('\n')],{type:'text/plain'}))
+ a.download='해시대회-'+salt()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 function fail(msg){
  $('network').textContent=''
@@ -280,7 +307,7 @@ function connect(local=null,second=false){
  })
  c.on('error',()=>{if(peer===p)fail('기기 간 연결 오류가 발생했어요.')})
  c.on('data',async d=>{
- if(peer!==p||closed||!d)return
+ if(peer!==p||!d||closed&&!(trusted&&d.round>round))return
  if(d.hello){request();return}
  if(!trusted){
  if(!d.proof)return
@@ -295,10 +322,11 @@ function connect(local=null,second=false){
  phase='참가 등록';say(phase+' 중…');request();return
  }
  if(d.error){done=true;clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
+ if(d.round>round){round=d.round;newRound();if(online)say('순위가 초기화됐어요. '+round+'회차를 시작하세요!')}
  if(d.ready){
  clearTimeout(timeout);online=true;$('retry').hidden=true;start()
  say('● 연결됨 · '+(local?'동일 브라우저':'기기 간 직접 연결')+' · 최고 기록 자동 제출')
- if(best)send(c,{k:best.k})
+ if(best)send(c,{k:best.k,r:round})
  }
  if(d.rows)render(d.rows)
  if(d.closed)finish()
@@ -314,9 +342,10 @@ function resetPeer(){
 }
 $('retry').onclick=()=>{resetPeer();if(mode==='host')hostRoom();else if(!$('join').hidden)join(false);else findLocal()}
 function join(solo){
- resetPeer();room=$('room').value.trim();nameTag=$('nick').value.trim()
+ resetPeer();room=$('room').value.trim();nameTag=full('ban','num','nick')
+ if(!$('ban').value||!$('num').value)return say('반과 번호를 골라 주세요.')
  if(!valid(nameTag))return say('이름을 한글, 영문, 숫자, 공백, - 또는 _로 입력하세요.')
- if((!solo||room)&&!/^\d{6}$/.test(room))return say('방 번호 6자리를 확인해 주세요.')
+ if((!solo||room)&&!(solo?/^\d{6}(-\d+)?$/:/^\d{6}$/).test(room))return say('방 번호 6자리를 확인해 주세요.')
  mode=solo?'solo':'student'
  if(solo){room=room||'연습';start();$('board').textContent='내 연습 기록';say('연습 모드 · '+room+' · 반 순위에 자동 제출되지 않아요.')}
  else findLocal()
@@ -324,11 +353,11 @@ function join(solo){
 $('join').onsubmit=e=>{e.preventDefault();join(false)}
 $('practice').onclick=()=>join(true)
 function start(){
- switchTo('game');$('player').textContent=nameTag+' · '+room
+ switchTo('game');$('player').textContent=nameTag+' · '+salt()
 }
 function show(results){
- if(closed)return
  const last=results.at(-1)
+ if(closed||last.s!==salt())return
  $('current').textContent=last.k;$('live').textContent=last.h
  const r=results.reduce((a,b)=>a.h<b.h?a:b)
  if(best&&best.h<=r.h)return
@@ -338,7 +367,7 @@ function show(results){
  $('hash').replaceChildren(mark,r.h.slice(z))
  if(mode==='solo')render([r])
 }
-setInterval(()=>{if(mode==='student'&&online&&best&&!closed)send(conn,{k:best.k})},750)
+setInterval(()=>{if(mode==='student'&&online&&best&&!closed)send(conn,{k:best.k,r:round})},750)
 $('once').onclick=async()=>{
  const k=$('number').valueAsNumber
  if(!keyOK(k))return $('number').reportValidity()
@@ -348,6 +377,7 @@ async function batch(){
  if(!running||closed)return
  if(pos>=65536)return
  const out=await Promise.all(Array.from({length:128},(_,j)=>digest(nameTag,pos+j)))
+ if(out[0].s!==salt())return
  show(out);pos+=128;$('bar').value=pos
  $('count').textContent='자동 채굴 '+pos.toLocaleString()+' / 65,536'
  if(pos===65536){running=false;$('auto').disabled=true;$('auto').textContent='채굴 완료'}
