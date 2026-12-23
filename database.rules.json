@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "class": {
+      ".read": true,
+      "ctl": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['round', 'closed', 'sig'])",
+          "round": { ".validate": "newData.isNumber() && newData.val() >= 1" },
+          "closed": { ".validate": "newData.isBoolean()" },
+          "sig": { ".validate": "newData.isString() && newData.val().length < 200" },
+          "$other": { ".validate": false }
+        }
+      },
+      "rows": {
+        "$round": {
+          "$name": {
+            ".write": "(newData.exists() && (!data.exists() || data.child('id').val() === 'manual' || data.child('id').val() === newData.child('id').val() || data.child('t').val() < now - 3600000)) || (!newData.exists() && data.child('t').val() < now - 43200000)",
+            ".validate": "$round.matches(/^r[0-9]{1,4}$/) && $name.length <= 20 && newData.hasChildren(['m', 'k', 'id', 't'])",
+            "m": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+            "k": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 10000 && newData.val() % 1 === 0" },
+            "id": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 64" },
+            "t": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "saves": {
+      ".read": true,
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.isString() && newData.val().length < 200000"
+      }
+    }
+  }
+}

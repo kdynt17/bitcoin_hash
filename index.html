@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9ee;color:#39281e;font:16px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all}main{max-width:1040px;margin:auto;padding:24px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dfd4c4;padding-bottom:16px;font-weight:bold}i{display:inline-block;background:#ff9817;color:white;text-align:center;width:36px;border-radius:50%;font:bold 26px/36px Arial;transform:rotate(12deg);margin-right:8px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.065em;line-height:1.2;margin:34px 0 10px}em{color:#c55400;font-style:normal}p{margin:8px 0 20px;color:#705d50}h2{margin:0 0 18px;font-size:22px;letter-spacing:-.05em}section{background:white;border:1px solid #e6dac8;border-radius:22px;padding:25px;min-width:0;box-shadow:0 4px #eee3d3}article{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}button,input,select{font:inherit;font-weight:bold;border-radius:12px;padding:12px 15px;border:1px solid #d9ccbc;background:white;color:inherit;min-width:0}input,label select{width:100%;margin:6px 0 14px}.seat{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}.seat select{height:51px;padding:12px 4px 12px 8px}button{cursor:pointer;background:#fff6e6}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:default}.primary{background:#ff9e23;border-color:#ff9e23;color:#36200d}.wide{width:100%}label{font-weight:bold;display:block}small,summary{color:#725f51;font-size:14px}summary{cursor:pointer;margin:14px 0}#notice{font-size:15px;color:#10634c;font-weight:bold;min-height:26px;margin:14px 0}#code{letter-spacing:.12em;font:bold 36px monospace;display:block;margin:10px 0}#screen{background:#34251e;border-radius:16px;color:#fffcf4;padding:20px;margin:15px 0}code{display:block;word-break:break-all;font:18px/1.5 monospace;color:#e2d3c3}strong{color:#ffb33c}#score{font-size:32px}progress{width:100%;accent-color:#198065}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:11px 3px;border-bottom:1px solid #eee5d7;overflow-wrap:anywhere}th{font-size:13px;color:#776451}td:first-child{font-weight:bold}tr.me{background:#def5eb}tbody tr:first-child td:first-child{color:#c15100}#empty{text-align:center;padding:30px 0}#empty b{display:block;font: bold 44px monospace;color:#e7c599;letter-spacing:5px}#total{float:right;font-size:16px;color:#a14a00}#rules{margin:22px 0;font-size:14px}#manual input{flex:1;width:100px;margin:0}#manual button{padding:10px} [hidden]{display:none!important}@media(max-width:740px){article{grid-template-columns:1fr}main{padding:15px}section{padding:18px}header button{font-size:13px;padding:9px}h1{margin-top:24px}code{font-size:16px}}
 dialog{border:1px solid #dfd4c4;border-radius:20px;padding:25px;width:min(360px,92vw);color:inherit}dialog::backdrop{background:#30201088}#warn{color:#ad3213;margin:0 0 12px}
-main{max-width:1240px}
+main{max-width:1240px}#view{width:min(620px,94vw)}.saved{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee5d7}.saved span{flex:1;font-weight:bold;font-size:15px}.saved button{padding:7px 12px;font-size:14px}
 #lab{display:none}
 .play #lab,.host #lab{display:block}
 .play h1,.play #intro,.host h1,.host #intro{display:none}
@@ -49,24 +49,25 @@ main{max-width:1240px}
 @media(max-width:740px){.host article{grid-template-columns:minmax(0,1fr)}.write{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:1fr}.bits{gap:2px}.bits b{font-size:14px;line-height:26px;border-radius:4px}.bits b:nth-child(4n+5){margin-left:2px}#result b{font-size:19px;line-height:44px}#stage{padding:12px}#final{margin:18px -18px 0;padding:10px 18px}#zero{font-size:16px}#zero em{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.bits b{animation:none!important}}
 </style>
-<dialog id="lock" aria-labelledby="lockTitle"><form id="login"><h2 id="lockTitle">선생님 확인</h2><label>교사 비밀번호<input type="password" id="pass" required autofocus autocomplete="off"></label><div id="warn" role="alert"></div><div class="row"><button type="button" id="cancel">취소</button><button class="primary" id="confirmPass" style="flex:1">확인 후 방 만들기</button></div></form></dialog>
+<dialog id="view" aria-labelledby="viewTitle"><h2 id="viewTitle"></h2><table><thead><tr><th>등수</th><th>반</th><th>번호</th><th>이름</th><th>앞의 0</th><th>최고 키</th></tr></thead><tbody id="viewList"></tbody></table><button id="viewClose" class="wide" style="margin-top:16px">닫기</button></dialog>
+<dialog id="lock" aria-labelledby="lockTitle"><form id="login"><h2 id="lockTitle">선생님 확인</h2><label>교사 비밀번호<input type="password" id="pass" required autofocus autocomplete="off"></label><div id="warn" role="alert"></div><div class="row"><button type="button" id="cancel">취소</button><button class="primary" id="confirmPass" style="flex:1">들어가기</button></div></form></dialog>
 <main>
-<header><div><i>₿</i>비트코인 해시 대회</div><button id="host">선생님 · 방 만들기</button><button hidden id="home">처음으로</button></header>
+<header><div><i>₿</i>비트코인 해시 대회</div><button id="host">선생님</button><button hidden id="home">처음으로</button></header>
 <h1>장부가 <em>0과 1</em>로 바뀐다고?</h1>
 <p id="intro">장부에 글을 쓰고 키를 붙이면 0과 1로 된 해시가 나와요. 맨 앞에 0이 가장 많이 나오는 키를 찾아보세요!</p>
 <article><section id="ctl">
 <form id="join">
 <h2>우리 반 대회 참가</h2>
-<label>방 번호<input id="room" inputmode="numeric" maxlength="11" placeholder="선생님이 알려 준 숫자 6자리" autocomplete="off"></label>
 <div class="seat"><label>반<select id="ban" required></select></label>
 <label>번호<select id="num" required></select></label>
 <label>이름<input id="nick" maxlength="12" placeholder="이름" required autocomplete="off"></label></div>
 <p><small>반, 번호, 이름이 순위표에 표시돼요.</small></p>
 <div class="row"><button class="primary" id="enter" style="flex:1">참가하기</button><button type="button" id="practice">혼자 연습</button></div>
 </form>
-<div id="teacher" hidden><h2>선생님 진행 화면</h2>방 번호<b id="code"></b>
-<div class="row"><button id="copy" class="primary">학생 링크 복사</button><button id="end">대회 마감</button><button id="reset">순위 초기화</button><button id="save">순위 저장</button></div>
-<p>학생들에게 링크나 방 번호를 알려 주세요. 대회가 끝날 때까지 이 탭을 열어 두세요.</p>
+<div id="teacher" hidden><h2>선생님 진행 화면</h2>
+<div class="row"><button id="copy" class="primary">학생 링크 복사</button><button id="save">순위 저장</button><button id="reset">순위 초기화</button><button id="end">대회 마감</button></div>
+<p>학생은 이 주소로 들어와 반·번호·이름만 고르면 바로 참가해요. 초기화하면 지금 순위를 먼저 저장하고 새 회차를 시작해요.</p>
+<details id="saved"><summary>저장한 순위 보기</summary><div id="saves"></div></details>
 <details><summary>연결이 안 된 학생의 기록 직접 등록</summary>
 <form id="manual" class="row"><select id="whoBan" required aria-label="반"></select><select id="whoNum" required aria-label="번호"></select><input required maxlength="12" id="who" placeholder="이름" aria-label="이름"><input required maxlength="60" id="whoText" placeholder="장부 내용" aria-label="장부 내용"><input required id="key" type="number" min="0" max="9999" placeholder="최고 키" aria-label="최고 키"><button>검증</button></form></details></div>
 <div id="game" hidden><h2 id="player"></h2></div>
@@ -99,11 +100,14 @@ main{max-width:1240px}
 <div id="empty"><b>000</b><p>첫 기록을 기다리고 있어요.</p></div>
 <p id="rank" role="status"></p>
 <small>각자 가장 좋은 기록 하나만 남아요. 0의 개수가 같으면 해시를 수로 읽었을 때 작을수록 앞서요.</small></section></article>
-<p id="rules">연결 버전 9 · 원리를 보기 위해 만든 16칸짜리 수업용 해시예요. 0이 하나 늘 때마다 약 2배 찾기 어려워져요. 진짜 비트코인은 같은 방식으로 자르고 이어서 섞는 SHA-256을 쓰고, 결과가 256칸이에요. 실제 비트코인은 지급되지 않아요.</p>
+<p id="rules">연결 버전 10 · 원리를 보기 위해 만든 16칸짜리 수업용 해시예요. 0이 하나 늘 때마다 약 2배 찾기 어려워져요. 진짜 비트코인은 같은 방식으로 자르고 이어서 섞는 SHA-256을 쓰고, 결과가 256칸이에요. 실제 비트코인은 지급되지 않아요.</p>
 </main>
-<script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script type="module">
 'use strict'
+// ▼▼▼ Firebase Realtime Database 주소를 따옴표 안에 붙여 넣으세요. ▼▼▼
+// 예) 'https://my-class-default-rtdb.asia-southeast1.firebasedatabase.app'
+const DB_URL=''
+// ▲▲▲ DB 규칙은 database.rules.json 내용을 Firebase 콘솔의 [규칙] 탭에 붙여 넣으세요. ▲▲▲
 const $=id=>document.getElementById(id), say=s=>$('notice').textContent=s
 // 참가자 표기는 '3반 7번 홍길동' 한 줄로 합쳐서 쓴다.
 const parts=n=>typeof n==='string'&&n===n.trim()?/^([1-6]반) ((?:[1-9]|1\d|2[0-8])번) ([가-힣a-zA-Z0-9_-][가-힣a-zA-Z0-9 _-]{0,11})$/.exec(n)?.slice(1):null
@@ -118,10 +122,11 @@ const keyOK=k=>Number.isInteger(k)&&k>=0&&k<KEYS
 const textOK=m=>typeof m==='string'&&!!m.trim()&&m.length<=60&&!/[\u0000-\u001f]/.test(m)
 const zeros=h=>h.match(/^0*/)[0].length
 const enc=new TextEncoder()
-let room='',nameTag='',mode='',peer,conn,best,closed=false,running=false,pos=0,online=false,timeout,dirty=false,round=1
+let nameTag='',mode='',best,closed=false,running=false,pos=0,online=false,timeout,round=1
+let source,tree={},myId='',busy=false,again=false,sending=false
 // 회차마다 해시 재료가 달라져서, 초기화 전에 찾은 키를 다시 쓸 수 없다.
-const salt=()=>round>1?room+'-'+round:room
-const records=new Map(), clients=new Set(),owners=new Map()
+const salt=()=>round
+let records=new Map()
 // ---- 수업용 16비트 해시: 8글자씩 잘라 한 글자(16비트)씩 겹치고 섞는다. 보안용이 아니다. ----
 const START=0b0110101000001001,SIZE=8
 const bin=v=>v.toString(2).padStart(16,'0')
@@ -140,156 +145,159 @@ function hash(t){
 }
 const digest=(n,m,k)=>({n,m,k,s:salt(),h:bin(hash(pad(docParts(n,m,k).join(''))))})
 const sorted=()=>Array.from(records.values(),({n,k,h})=>({n,k,h})).sort((a,b)=>a.h<b.h?-1:a.h>b.h?1:0)
-function render(rows){
- $('total').textContent=rows.length+'명'
- $('empty').hidden=!!rows.length
- $('list').replaceChildren();$('rank').textContent=''
- let rank=0
+function fill(body,rows,me){
+ body.replaceChildren()
+ let rank=0,mine=0
  rows.forEach(({n,k,h},i)=>{
  if(!i||h!==rows[i-1].h)rank=i+1
- const tr=$('list').insertRow()
- if(n===nameTag){tr.className='me';$('rank').textContent='내 순위 '+rank+'등 / '+rows.length+'명'}
+ const tr=body.insertRow()
+ if(n===me){tr.className='me';mine=rank}
  for(const v of [rank+'등',...parts(n),zeros(h)+'개',k])tr.insertCell().textContent=v
  tr.title=h
  })
+ return mine
 }
-function verify(n,m,k){
- if(closed||!valid(n)||!textOK(m)||!keyOK(k))return
- const r=digest(n,m,k)
- if((!records.has(n)||r.h<records.get(n).h)){records.set(n,r);dirty=true}
- return r
+function render(rows){
+ $('total').textContent=rows.length+'명'
+ $('empty').hidden=!!rows.length
+ const mine=fill($('list'),rows,nameTag)
+ $('rank').textContent=mine?'내 순위 '+mine+'등 / '+rows.length+'명':''
 }
 function switchTo(id){
  $('join').hidden=$('host').hidden=true
  $('home').hidden=$(id).hidden=false
 }
-$('home').onclick=()=>{if(mode!=='host'||closed||confirm('방을 닫을까요? 저장하지 않은 순위는 사라져요.'))location.href=location.pathname+"?v=9"}
-const invited=location.hash.slice(1)
-if(/^\d{6}$/.test(invited))$('room').value=invited
-const addr=()=> 'btc-kdynt17-v3-'+room
-function send(c,data){if(c?.open)c.send(data)}
-function broadcast(){
- const rows=sorted()
- render(rows)
- for(const c of clients)send(c,{rows,closed,round})
- dirty=false
-}
-setInterval(()=>{if(dirty)broadcast()},350)
+$('home').onclick=()=>{location.href=location.pathname+'?v=10'}
 const [kdfSalt,iv,box,pub]=["sEc34xh14bAyF/WDKNpJAYOGxmEbwegR","2lPPIHf7Dj0162GE","u1/RiIXloELNPzr/ggCJCS1xEKTNOCee8ekD+IaD5Cc0DRbSC5XVoh9Env5jAat8SaTdAx2iUAOjB35jZwvwVWo+G5JGqhVFgkr/FKJkivYTC9JVRg5RMj2PFrM97J4fyDznEGVMf6Nh+oIa7riovmxbzZCwLAkIBhT38wY2c4A6AwpPI5gcpsifWFFUmTbmWf80Cm+RvTv+PQ==","MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVVUrY8fcFPQr1ZGxAdxOodPMusEqlaxrWvvKlBKAPspmjLr6DN7OUd0ya3DXR/LhjBIXWBN4XOLUMBZN7oEgLQ=="]
 const bytes=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
 const ec={name:'ECDSA',namedCurve:'P-256'},alg={name:'ECDSA',hash:'SHA-256'}
 const subtle=crypto.subtle
-let teacherKey=null
+let teacherKey=null,saveKey=null
 async function unlock(pass){
  const base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
  const key=await subtle.deriveKey({name:'PBKDF2',salt:bytes(kdfSalt),iterations:1000000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
  const raw=await subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(box))
- return subtle.importKey('pkcs8',raw,ec,false,['sign'])
+ return Promise.all([
+ subtle.importKey('pkcs8',raw,ec,false,['sign']),
+ // 저장한 순위를 잠그는 열쇠. 교사 비밀번호가 있어야만 만들 수 있다.
+ subtle.digest('SHA-256',new Uint8Array([...new Uint8Array(raw),...enc.encode('saves')])).then(d=>subtle.importKey('raw',d,'AES-GCM',false,['encrypt','decrypt']))
+ ])
 }
-const proofData=(room,id,nonce)=>enc.encode(JSON.stringify(['bitcoin-class-v2',room,id,nonce]))
-async function genuine(sig,data){
- const key=await subtle.importKey('spki',bytes(pub),ec,false,['verify'])
- return subtle.verify(alg,key,bytes(sig),data)
+const b64=buf=>{let t='';for(const v of new Uint8Array(buf))t+=String.fromCharCode(v);return btoa(t)}
+const ctlData=(round,closed)=>enc.encode(JSON.stringify(['bitcoin-class-v4',round,closed]))
+const seen=new Map()
+async function genuine(c){
+ if(!c||!Number.isInteger(c.round)||typeof c.closed!=='boolean'||typeof c.sig!=='string')return false
+ const id=[c.round,c.closed,c.sig].join('|')
+ if(!seen.has(id)){
+ let ok=false
+ try{ok=await subtle.verify(alg,await subtle.importKey('spki',bytes(pub),ec,false,['verify']),bytes(c.sig),ctlData(c.round,c.closed))}catch{}
+ seen.set(id,ok)
+ }
+ return seen.get(id)
 }
-let localBus
-function localLink(bus,id,host){
- const events={}
- return {peer:id,open:true,on:(k,f)=>events[k]=f,emit:(k,d)=>events[k]?.(d),
- send:data=>bus.postMessage({id,host,data})}
+// ---- Firebase Realtime Database (REST + 실시간 스트림) ----
+const url=(...path)=>DB_URL.trim().replace(/\/+$/,'')+'/'+path.map(encodeURIComponent).join('/')+'.json'
+async function api(method,data,...path){
+ const res=await fetch(url(...path),{method,body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(10000)})
+ if(!res.ok)throw Object.assign(new Error('DB '+res.status),{denied:res.status===401||res.status===403})
+ return res.json()
 }
-function listenLocal(accept){
- if(!window.BroadcastChannel)return
- const links=new Map(),bus=localBus=new BroadcastChannel(addr())
- bus.onmessage=({data:{id,host,data}})=>{
- if(host||typeof id!=='string')return
- if(!links.has(id)){
- if(!data?.probe)return
- const link=localLink(bus,id,true);links.set(id,link);accept(link)
- }
- const link=links.get(id)
- if(data?.probe)link.send({present:true})
- else if(data?.bye){links.delete(id);link.emit('close')}
- else link.emit('data',data)
- }
+const command=async(round,closed)=>api('POST',{round,closed,sig:b64(await subtle.sign(alg,teacherKey,ctlData(round,closed)))},'class','ctl')
+const put=(n,m,k,id)=>api('PUT',{m,k,id,t:{'.sv':'timestamp'}},'class','rows','r'+round,n)
+const why=e=>e.denied?'DB가 요청을 거부했어요. Firebase [규칙]을 확인하세요.':'DB에 연결하지 못했어요. 인터넷과 DB 주소를 확인하세요.'
+function apply(path,data){
+ const keys=path.split('/').filter(Boolean).map(decodeURIComponent)
+ if(!keys.length){tree=data||{};return}
+ const last=keys.pop()
+ let node=tree
+ for(const k of keys)node=node[k]&&typeof node[k]==='object'?node[k]:(node[k]={})
+ if(data===null)delete node[last];else node[last]=data
 }
-function findLocal(){
- if(!window.BroadcastChannel)return connect()
- const id=crypto.randomUUID(),bus=localBus=new BroadcastChannel(addr())
- const link=localLink(bus,id,false)
- $('enter').disabled=true;say('방을 찾고 있어요…')
- const timer=setTimeout(()=>{if(localBus===bus){bus.close();localBus=null;connect()}},450)
- let found=false
- bus.onmessage=({data:m})=>{
- if(!m.host||m.id!==id||localBus!==bus)return
- if(!found&&m.data.present){
- found=true;clearTimeout(timer)
- const local={id,on:(k,f)=>{if(k==='open')queueMicrotask(f)},connect:()=>link,destroy:()=>{link.send({bye:true});bus.close()}}
- connect(local);queueMicrotask(()=>link.emit('open'))
- }else if(found)link.emit('data',m.data)
- }
- link.send({probe:true})
+function disconnect(){
+ clearTimeout(timeout);source?.close();source=null;online=false;$('retry').hidden=true;$('network').textContent='';$('enter').disabled=false
 }
-const opts={debug:2}
-function monitor(c){
- const pc=c.peerConnection
- if(!pc)return
- let candidates=0,remote=0
- function update(){
- if(closed||c.open||mode==='student'&&conn!==c)return
- const state=pc.iceConnectionState
- if(state==='closed'||mode==='host')return
- $('network').textContent=remote?'연결 경로를 확인하고 있어요.':'상대 기기의 연결 정보를 기다리고 있어요.'
- }
- pc.addEventListener('icecandidate',e=>{if(e.candidate)candidates++;update()})
- pc.addEventListener('iceconnectionstatechange',update)
- pc.addEventListener('signalingstatechange',update)
- const check=setInterval(async()=>{
- if(closed||c.open||pc.signalingState==='closed'||mode==='student'&&conn!==c){clearInterval(check);if(c.open)$('network').textContent='';return}
- try{
- const stats=await pc.getStats();remote=0;candidates=0
- stats.forEach(s=>{if(s.type==='remote-candidate')remote++;if(s.type==='local-candidate')candidates++})
- update()
- }catch{clearInterval(check)}
- },1200)
- update()
-}
-function hostRoom(){
- if(!teacherKey||mode!=='host'||closed)return
- if(!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
- say('방을 여는 중…')
- const p=peer=new Peer(addr(),opts)
- p.on('open',()=>{online=true;$('retry').hidden=true;say('● 참가 가능 · 기록을 자동 검증하고 있어요.')})
- const accept=c=>{
- monitor(c)
- c.on('iceStateChanged',s=>{if(s==='failed')say('학교 네트워크에서 기기 연결이 차단됐어요. 직접 등록을 이용하세요.')})
- let n='',last=0
- c.on('open',()=>send(c,{hello:true}))
- c.on('error',()=>clients.delete(c))
- c.on('data',async d=>{
- if(typeof d?.challenge==='string'&&d.challenge.length===36){
- const signature=await subtle.sign(alg,teacherKey,proofData(room,c.peer,d.challenge))
- send(c,{proof:btoa(String.fromCharCode(...new Uint8Array(signature)))})
- return
- }
- if(n&&d?.n===n){send(c,{ready:true,rows:sorted(),closed,round});return}
- if(!d||closed){send(c,{rows:sorted(),closed,round});return}
- if(!n){
- if(!valid(d.n)||typeof d.id!=='string'||d.id.length>64)return
- if(owners.has(d.n)&&owners.get(d.n)!==d.id)return send(c,{error:'이미 사용 중인 이름이에요. 다른 이름으로 참가해 주세요.'})
- n=d.n;owners.set(n,d.id);clients.add(c);send(c,{ready:true,rows:sorted(),round});return
- }
- if(Date.now()-last<80)return
- last=Date.now();if((d.r??1)===round)verify(n,d.m,d.k)
+function fail(msg){disconnect();$('retry').hidden=false;say(msg)}
+function listen(){
+ disconnect();tree={}
+ say('연결 중…');$('enter').disabled=true
+ timeout=setTimeout(()=>fail('DB 응답이 없어요. 인터넷 연결을 확인하세요.'),15000)
+ const es=source=new EventSource(url('class'))
+ const on=(type,f)=>es.addEventListener(type,e=>{
+ if(source!==es)return
+ const {path,data}=JSON.parse(e.data);f(path,data);sync()
  })
- c.on('close',()=>clients.delete(c))
+ on('put',apply)
+ on('patch',(path,data)=>{for(const k in data)apply(path+'/'+k,data[k])})
+ es.addEventListener('cancel',()=>{if(source===es)fail('DB 읽기 권한이 없어요. Firebase [규칙]을 확인하세요.')})
+ es.onopen=()=>{if(source===es)$('network').textContent=''}
+ es.onerror=()=>{
+ if(source!==es)return
+ if(es.readyState===EventSource.CLOSED)fail('DB에 연결하지 못했어요. DB 주소와 [규칙]을 확인하세요.')
+ else $('network').textContent='연결이 잠시 끊겨서 다시 연결하고 있어요…'
  }
- listenLocal(accept)
- p.on('connection',accept)
- p.on('error',e=>{if(p===peer&&!closed&&e.type!=='peer-unavailable')fail('방 연결 오류 · '+e.type)})
- p.on('disconnected',()=>{if(p===peer&&!closed)fail('방 연결이 끊겼어요.')})
+}
+async function sync(){
+ if(busy){again=true;return}
+ busy=true
+ try{do{again=false;await update()}while(again)}finally{busy=false}
+}
+async function update(){
+ const es=source
+ if(!es)return
+ let now={round:1,closed:false}
+ // 선생님 서명이 있는 명령만 인정한다. 회차가 높을수록, 같은 회차면 마감이 우선.
+ for(const c of Object.values(tree.ctl||{}))
+ if(await genuine(c)&&(c.round>now.round||c.round===now.round&&c.closed))now=c
+ if(source!==es)return
+ if(now.round>round){round=now.round;newRound();if(online)say('순위가 초기화됐어요. '+round+'회차를 시작하세요!')}
+ // DB의 결과를 그대로 믿지 않고, 장부와 키로 해시를 다시 계산해서 순위를 만든다.
+ const raw=tree.rows?.['r'+round]||{}
+ records=new Map(Object.entries(raw).filter(([n,v])=>v&&valid(n)&&textOK(v.m)&&keyOK(v.k)).map(([n,v])=>[n,digest(n,v.m,v.k)]))
+ if(!online){
+ if(mode==='student'){
+ const old=raw[nameTag]
+ if(old&&old.id!==myId&&old.id!=='manual'&&old.t>Date.now()-3600000){
+ disconnect();say('다른 기기에서 이미 참가한 반·번호·이름이에요. 내 것이 맞는지 확인해 주세요.');return
+ }
+ if(!$('join').hidden)start()
+ }
+ clearTimeout(timeout);online=true;$('retry').hidden=true;$('enter').disabled=false
+ say(mode==='host'?'● 연결됨 · 순위가 실시간으로 바뀌어요.':'● 연결됨 · 최고 기록 자동 제출')
+ if(mode==='host')tidy()
+ }
+ const mine=mode==='student'&&records.get(nameTag)
+ if(mine&&(!best||mine.h<best.h)){best=mine;showBest()}
+ render(sorted())
+ if(now.closed&&!closed)finish()
+}
+async function submit(){
+ const mine=records.get(nameTag)
+ if(mode!=='student'||!online||!best||closed||sending||best.s!==salt()||mine&&mine.h<=best.h)return
+ sending=true
+ try{await put(nameTag,best.m,best.k,myId);$('network').textContent=''}
+ catch(e){
+ if(e.denied){halt();disconnect();say('기록이 거부됐어요. 다른 기기에서 같은 반·번호·이름을 쓰고 있다면 [처음으로]를 눌러 다시 들어와 주세요.')}
+ else $('network').textContent='기록 제출을 다시 시도하고 있어요…'
+ }finally{sending=false}
+}
+setInterval(submit,750)
+// 지난 회차의 학생 기록은 12시간이 지나면 선생님이 접속할 때 지운다.
+async function tidy(){
+ for(const [r,rows] of Object.entries(tree.rows||{})){
+ if(!(Number(r.slice(1))<round))continue
+ for(const [n,v] of Object.entries(rows||{}))
+ if(v?.t<Date.now()-43260000)try{await api('DELETE',undefined,'class','rows',r,n)}catch{return}
+ }
+}
+const hasDB=()=>{
+ if(/^https?:\/\//.test(DB_URL.trim()))return true
+ say('아직 DB가 연결되지 않았어요. index.html의 DB_URL에 Firebase 주소를 넣어 주세요. 혼자 연습은 할 수 있어요.')
+ return false
 }
 $('host').onclick=()=>{
- resetPeer();$('enter').disabled=false;say('')
+ if(!hasDB())return
+ disconnect();say('')
  $('warn').textContent='';$('lock').showModal()
 }
 $('cancel').onclick=()=>$('lock').close()
@@ -304,27 +312,80 @@ $('login').onsubmit=async e=>{
  catch{$('warn').textContent='비밀번호가 맞지 않아요.';$('pass').select();return}
  finally{button.disabled=false}
  if(!$('lock').open)return
- teacherKey=key;$('lock').close()
-
- mode='host';room=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)
- switchTo('teacher');document.body.className='host';paint();$('code').textContent=room;hostRoom()
+ [teacherKey,saveKey]=key;$('lock').close()
+ mode='host';nameTag=''
+ switchTo('teacher');document.body.className='host';paint();listen()
 }
 $('copy').onclick=async()=>{
- const url=location.origin+location.pathname+'?v=9#'+room
+ const url=location.origin+location.pathname+'?v=10'
  try{await navigator.clipboard.writeText(url);say('학생 링크를 복사했어요.')}catch{say(url)}
 }
-$('manual').onsubmit=e=>{
- e.preventDefault();const r=verify(full('whoBan','whoNum','who'),$('whoText').value,$('key').valueAsNumber)
- say(r?r.n+' · 맨 앞 0 '+zeros(r.h)+'개 확인. 최고 기록만 반영해요.':'반, 번호, 이름, 장부 내용, 키를 확인해 주세요.')
+$('manual').onsubmit=async e=>{
+ e.preventDefault()
+ const n=full('whoBan','whoNum','who'),m=$('whoText').value,k=$('key').valueAsNumber
+ if(!online)return say('DB에 연결된 뒤 등록해 주세요.')
+ if(!valid(n)||!textOK(m)||!keyOK(k))return say('반, 번호, 이름, 장부 내용, 키를 확인해 주세요.')
+ const r=digest(n,m,k),old=records.get(n)
+ if(old&&old.h<=r.h)return say(n+' · 이미 같거나 더 좋은 기록이 있어요.')
+ try{await put(n,m,k,tree.rows?.['r'+round]?.[n]?.id||'manual');say(n+' · 맨 앞 0 '+zeros(r.h)+'개 등록했어요.')}
+ catch(e){say(why(e))}
+}
+// ---- 순위 저장: 교사 비밀번호로 잠가서 DB에 보관한다 ----
+async function store(){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),rows=sorted()
+ const data=await subtle.encrypt({name:'AES-GCM',iv},saveKey,enc.encode(JSON.stringify({at:Date.now(),round,rows})))
+ await api('POST',b64(iv)+'.'+b64(data),'saves')
+ return rows.length
+}
+async function loadSaves(){
+ $('saves').textContent='불러오는 중…'
+ let all
+ try{all=await api('GET',undefined,'saves')}catch(e){$('saves').textContent=why(e);return}
+ const list=[]
+ for(const v of Object.values(all||{}))try{
+ const [iv,data]=v.split('.')
+ list.push(JSON.parse(new TextDecoder().decode(await subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},saveKey,bytes(data)))))
+ }catch{}
+ list.sort((a,b)=>b.at-a.at)
+ $('saves').replaceChildren(...list.map(d=>{
+ const title=new Date(d.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+d.round+'회차 · '+d.rows.length+'명'
+ const row=el('div','saved',''),look=el('button','','보기'),down=el('button','','엑셀 파일')
+ look.onclick=()=>{$('viewTitle').textContent=title;fill($('viewList'),d.rows);$('view').showModal()}
+ down.onclick=()=>download(d)
+ row.append(el('span','',title),look,down);return row
+ }))
+ if(!list.length)$('saves').textContent='아직 저장한 순위가 없어요.'
+}
+function download({at,round,rows}){
+ let rank=0
+ const lines=rows.map(({n,k,h},i)=>{if(!i||h!==rows[i-1].h)rank=i+1;return [rank,...parts(n),zeros(h),k,"'"+h].join(',')})
+ const a=document.createElement('a'),d=new Date(at),two=v=>String(v).padStart(2,'0')
+ a.href=URL.createObjectURL(new Blob(['\ufeff등수,반,번호,이름,앞의 0,키,해시\n'+lines.join('\n')],{type:'text/csv'}))
+ a.download='해시순위-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'-'+two(d.getHours())+two(d.getMinutes())+'-'+round+'회차.csv'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('viewClose').onclick=()=>$('view').close()
+$('saved').ontoggle=()=>{if($('saved').open)loadSaves()}
+async function teacher(button,job){
+ if(!online)return say('DB에 연결된 뒤 다시 눌러 주세요.')
+ button.disabled=true
+ try{await job()}catch(e){say(why(e))}finally{button.disabled=button.id==='end'&&closed}
+}
+$('save').onclick=()=>teacher($('save'),async()=>{
+ if(!records.size)return say('아직 저장할 기록이 없어요.')
+ const n=await store()
+ say('순위를 저장했어요. ('+n+'명) 아래 [저장한 순위 보기]에서 볼 수 있어요.')
+ if($('saved').open)loadSaves()
+})
+$('reset').onclick=()=>{
+ if(confirm('순위를 초기화할까요?\n지금 순위를 먼저 저장한 뒤, 모든 학생이 새 회차를 0부터 시작해요.'))teacher($('reset'),async()=>{
+ if(records.size)await store()
+ await command(round+1,false)
+ if($('saved').open)loadSaves()
+ })
 }
 $('end').onclick=()=>{
- if(!confirm('현재 순위로 마감할까요? 이후 기록은 받지 않아요.'))return
- closed=true;broadcast();finish()
-}
-$('reset').onclick=()=>{
- if(!confirm('순위를 초기화할까요?\n모든 학생의 기록이 사라지고 새 회차가 시작돼요. 필요하면 먼저 [순위 저장]을 눌러 주세요.'))return
- round++;records.clear();newRound();broadcast()
- say('순위를 초기화했어요. '+round+'회차 기록을 받고 있어요.')
+ if(confirm('현재 순위로 마감할까요? 이후 기록은 받지 않아요. 다시 시작하려면 [순위 초기화]를 누르세요.'))teacher($('end'),()=>command(round,true))
 }
 function newRound(){
  closed=running=false;best=null;pos=0;before=null
@@ -332,100 +393,32 @@ function newRound(){
  $('manual').hidden=false
  $('number').value=0;autoText();showBest();paint()
  $('board').textContent='우리 반 순위 · '+round+'회차'
- $('player').textContent=nameTag+' · '+salt()
+ $('player').textContent=nameTag
 }
 function finish(){
  closed=true;running=false;$('board').textContent='최종 순위'
  autoText()
  for(const id of ['auto','end','copy','enter','practice'])$(id).disabled=true
- $('retry').hidden=$('manual').hidden=true;say('대회가 끝났어요. 최종 순위를 확인하세요.')
+ $('manual').hidden=true;say('대회가 끝났어요. 최종 순위를 확인하세요.')
 }
-$('save').onclick=()=>{
- const rows=sorted().map(({n,k,h},i)=>[i+1,...parts(n),zeros(h),k,h].join('\t'))
- const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob(['\ufeff등수\t반\t번호\t이름\t앞의 0\t키\t해시\n'+rows.join('\n')],{type:'text/plain'}))
- a.download='해시대회-'+salt()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
-}
-function fail(msg){
- $('network').textContent=''
- if(closed)return
- clearTimeout(timeout);online=false;$('retry').hidden=false;$('enter').disabled=false
- say(msg+(mode==='host'?' 다시 연결하거나 직접 등록하세요.':' 방 번호를 확인하세요. 연결이 어려우면 방 번호를 유지한 채 혼자 연습 후 장부 내용과 최고 키를 선생님께 보여 주세요.'))
-}
-function connect(local=null,second=false){
- if(!local&&!window.Peer)return fail('연결 모듈을 불러오지 못했어요.')
- say('선생님 방에 연결 중…');$('enter').disabled=true
- let phase='연결 서버 접속'
- timeout=setTimeout(()=>{resetPeer();if(!local&&!second){connect(null,true);return}fail(phase+' 단계에서 응답이 없어요.')},second?35000:30000)
- const p=peer=local||new Peer('student-'+crypto.randomUUID(),second?{debug:2,config:{iceServers:[],iceCandidatePoolSize:2}}:opts)
- p.on('open',()=>{
- if(peer!==p||online)return
- phase='교사 기기 연결';say(second?'다른 경로로 다시 연결 중…':phase+' 중…')
- const c=conn=p.connect(addr(),{reliable:true})
- monitor(c)
- const challenge=crypto.randomUUID()
- let trusted=false,hello,done=false
- function request(){
- if(peer!==p||closed||online||done||!c.open)return
- send(c,hello||{challenge})
- }
- c.on('open',()=>{
- phase='선생님 인증';say(phase+' 중…')
- request()
- const again=setInterval(()=>{
- if(peer!==p||closed||online||done||!c.open)clearInterval(again)
- else request()
- },1000)
- })
- c.on('error',()=>{if(peer===p)fail('기기 간 연결 오류가 발생했어요.')})
- c.on('data',async d=>{
- if(peer!==p||!d||closed&&!(trusted&&d.round>round))return
- if(d.hello){request();return}
- if(!trusted){
- if(!d.proof)return
- let ok=false
- try{ok=await genuine(d.proof,proofData(room,p.id,challenge))}catch{}
- if(peer!==p||closed)return
- if(!ok){resetPeer();fail('선생님 인증에 실패했어요.');return}
- trusted=true
- const s='btc-id-'+room
- const id=sessionStorage.getItem(s)||crypto.randomUUID()
- sessionStorage.setItem(s,id);hello={n:nameTag,id}
- phase='참가 등록';say(phase+' 중…');request();return
- }
- if(d.error){done=true;clearTimeout(timeout);say(d.error);$('enter').disabled=false;return}
- if(d.round>round){round=d.round;newRound();if(online)say('순위가 초기화됐어요. '+round+'회차를 시작하세요!')}
- if(d.ready){
- clearTimeout(timeout);online=true;$('retry').hidden=true;start()
- say('● 연결됨 · '+(local?'동일 브라우저':'기기 간 직접 연결')+' · 최고 기록 자동 제출')
- if(best)send(c,{m:best.m,k:best.k,r:round})
- }
- if(d.rows)render(d.rows)
- if(d.closed)finish()
- })
- c.on('close',()=>{if(peer===p)fail('연결이 끊겼어요.')})
- })
- p.on('error',e=>{if(peer===p&&!online)fail(e.type==='peer-unavailable'?'열려 있는 방을 찾을 수 없어요.':'연결 오류 · '+e.type)})
-}
-function resetPeer(){
- $('network').textContent=''
- clearTimeout(timeout);$('retry').hidden=true
- const old=peer;peer=null;old?.destroy();localBus?.close();localBus=null;online=false
-}
-$('retry').onclick=()=>{resetPeer();if(mode==='host')hostRoom();else if(!$('join').hidden)join(false);else findLocal()}
+$('retry').onclick=()=>listen()
 function join(solo){
- resetPeer();room=$('room').value.trim();nameTag=full('ban','num','nick')
+ disconnect();nameTag=full('ban','num','nick')
  if(!$('ban').value||!$('num').value)return say('반과 번호를 골라 주세요.')
  if(!valid(nameTag))return say('이름을 한글, 영문, 숫자, 공백, - 또는 _로 입력하세요.')
- if((!solo||room)&&!(solo?/^\d{6}(-\d+)?$/:/^\d{6}$/).test(room))return say('방 번호 6자리를 확인해 주세요.')
+ if(!solo&&!hasDB())return
  mode=solo?'solo':'student'
- if(solo){round=Number(room.split('-')[1]||1);room=room.split('-')[0]||'연습';start();$('board').textContent='내 연습 기록';say('연습 모드 · '+room+' · 반 순위에 자동 제출되지 않아요.')}
- else findLocal()
+ if(solo){start();$('board').textContent='내 연습 기록';say('연습 모드 · 반 순위에 제출되지 않아요.')}
+ else{
+ const key='btc-id-'+nameTag
+ myId=localStorage.getItem(key)||crypto.randomUUID()
+ localStorage.setItem(key,myId);listen()
+ }
 }
 $('join').onsubmit=e=>{e.preventDefault();join(false)}
 $('practice').onclick=()=>join(true)
 function start(){
- switchTo('game');document.body.className='play';$('player').textContent=nameTag+' · '+salt();paint()
+ switchTo('game');document.body.className='play';$('player').textContent=nameTag;paint()
 }
 // ---- 해시 과정 보여 주기 ----
 let before=null,steps=[],at=0,timer=null,autoBest=null
@@ -514,7 +507,6 @@ function record(r){
  best=r;showBest()
  if(mode==='solo')render([r])
 }
-setInterval(()=>{if(mode==='student'&&online&&best&&!closed)send(conn,{m:best.m,k:best.k,r:round})},750)
 // ---- 키 빨리 찾기 ----
 function autoText(){
  $('auto').textContent=running?'잠깐 멈추기':pos>=KEYS?'다시 찾기':pos?'이어서 찾기':'컴퓨터로 키 빨리 찾기'
@@ -544,5 +536,4 @@ $('auto').onclick=()=>{
  running=true;autoText();batch(++job)
 }
 autoText();showBest()
-window.addEventListener('beforeunload',e=>{if(mode==='host'&&!closed&&records.size){e.preventDefault();e.returnValue=true}})
 </script></html>
